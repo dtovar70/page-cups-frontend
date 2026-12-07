@@ -39,7 +39,7 @@ const RANGE_CALENDAR_CLASSES: Partial<ClassNames> = {
 
 /** The day under the pointer while only the start is picked: a dashed, not-yet-chosen end. */
 const PREVIEW_END_CLASS =
-    '[&>button]:bg-white! [&>button]:text-blush-700! [&>button]:outline-2 [&>button]:-outline-offset-2 [&>button]:outline-blush-400 [&>button]:outline-dashed'
+    '[&>button]:bg-surface! [&>button]:text-blush-700! [&>button]:outline-2 [&>button]:-outline-offset-2 [&>button]:outline-blush-400 [&>button]:outline-dashed'
 
 function firstVisibleMonth(anchor: Date, twoMonths: boolean): Date {
     return twoMonths ? subMonths(startOfMonth(anchor), 1) : startOfMonth(anchor)

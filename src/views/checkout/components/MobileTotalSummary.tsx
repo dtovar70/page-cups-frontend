@@ -30,7 +30,7 @@ export function MobileTotalSummary({
 
     return (
         <details
-            className={cn('group rounded-3xl border border-line bg-white lg:hidden', className)}
+            className={cn('group rounded-3xl border border-line bg-surface lg:hidden', className)}
         >
             <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-3xl px-4 py-3 focus-visible:outline-2 focus-visible:outline-blush-400 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0 text-sm text-ink">

@@ -12,7 +12,7 @@ import { isVariantSoldOut } from '@/utils/productStock'
 import { useCategory } from '@/views/catalog/hooks/useCategories'
 
 const thumbVariants = cva(
-    'flex size-20 items-center justify-center rounded-2xl border-2 bg-white p-1.5 transition duration-200',
+    'flex size-20 items-center justify-center rounded-2xl border-2 bg-surface p-1.5 transition duration-200',
     {
         variants: {
             isSelected: {
@@ -47,14 +47,17 @@ export function ProductGallery({ product, selectedVariant, onSelectVariant }: Pr
     return (
         <div className="space-y-4">
             <div
+                data-cart-gallery={product.id}
                 className={cn(
-                    'relative flex items-center justify-center rounded-blob border border-line p-8 sm:p-12',
-                    surface.className,
+                    'relative rounded-blob border border-line',
+                    activeImage
+                        ? 'aspect-square max-h-[30rem] overflow-hidden bg-surface'
+                        : cn('flex items-center justify-center p-8 sm:p-12', surface.className),
                 )}
-                style={surface.style}
+                style={activeImage ? undefined : surface.style}
             >
                 {hasDiscount ? (
-                    <Sticker tone="blush" size="lg" className="absolute top-5 left-5 shadow-lift">
+                    <Sticker tone="blush" size="lg" className="absolute top-5 left-5 z-10 shadow-lift">
                         ¡Oferta!
                     </Sticker>
                 ) : null}
@@ -69,8 +72,8 @@ export function ProductGallery({ product, selectedVariant, onSelectVariant }: Pr
                     size="lg"
                     loading="eager"
                     fetchPriority="high"
-                    sizes="(min-width: 480px) 24rem, calc(100vw - 6rem)"
-                    className="max-w-sm"
+                    sizes="(min-width: 1024px) 30rem, 100vw"
+                    className={activeImage ? 'size-full rounded-none' : 'max-w-sm'}
                 />
             </div>
 
@@ -84,9 +87,10 @@ export function ProductGallery({ product, selectedVariant, onSelectVariant }: Pr
                                     onClick={() => setChosenImageId(image.id)}
                                     aria-pressed={image.id === activeImage?.id}
                                     aria-label={`Ver foto ${index + 1} de ${product.images.length}`}
-                                    className={thumbVariants({
-                                        isSelected: image.id === activeImage?.id,
-                                    })}
+                                    className={cn(
+                                        thumbVariants({ isSelected: image.id === activeImage?.id }),
+                                        'product-plate',
+                                    )}
                                 >
                                     <img
                                         src={cldUrl(image.url, 160)}
@@ -96,7 +100,7 @@ export function ProductGallery({ product, selectedVariant, onSelectVariant }: Pr
                                         loading="lazy"
                                         decoding="async"
                                         draggable={false}
-                                        className="size-full rounded-xl object-cover"
+                                        className="size-full rounded-xl object-contain mix-blend-multiply"
                                     />
                                 </button>
                             </li>

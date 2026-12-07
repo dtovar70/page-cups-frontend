@@ -19,6 +19,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router'
 
 import type { AuthUser, UserRole } from '@/@types/admin'
 import { RailTooltip } from '@/components/layouts/AdminRailTooltip'
+import { ThemeToggle } from '@/components/layouts/ThemeToggle'
 import { ScrollToTop } from '@/components/route/ScrollToTop'
 import { Drawer, Spinner } from '@/components/ui'
 import { appConfig } from '@/configs/app.config'
@@ -199,8 +200,8 @@ function AdminBrand({ compact = false }: { compact?: boolean }) {
                 className="size-11 shrink-0 rounded-2xl ring-1 ring-ink/5 transition-transform duration-300 group-hover:-rotate-6 motion-reduce:transform-none"
             />
             {compact ? null : (
-                <span className="flex flex-col leading-none whitespace-nowrap">
-                    <span className="font-display text-lg font-semibold tracking-tight text-ink">
+                <span className="flex min-w-0 flex-col leading-none">
+                    <span className="font-display text-lg font-semibold tracking-tight wrap-anywhere text-ink">
                         {brandLines(general.brandName)[0]}
                     </span>
                     <span className="text-[0.65rem] font-bold tracking-[0.22em] text-blush-700 uppercase">
@@ -309,7 +310,7 @@ function AdminNav({ user, onNavigate, isCollapsed = false }: AdminNavProps) {
                                         {isCollapsed && count > 0 ? (
                                             <span
                                                 aria-hidden="true"
-                                                className="absolute -top-2 -right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-blush-700 px-1 text-[10px] leading-none font-bold text-white tabular-nums ring-2 ring-cream"
+                                                className="absolute -top-2 -right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] leading-none font-bold text-white tabular-nums ring-2 ring-cream"
                                             >
                                                 {count > 99 ? '99+' : count}
                                             </span>
@@ -322,7 +323,7 @@ function AdminNav({ user, onNavigate, isCollapsed = false }: AdminNavProps) {
                                                 <>
                                                     <span
                                                         aria-hidden="true"
-                                                        className="flex min-w-6 items-center justify-center rounded-full bg-blush-700 px-1.5 text-xs font-bold text-white tabular-nums"
+                                                        className="flex min-w-6 items-center justify-center rounded-full bg-brand px-1.5 text-xs font-bold text-white tabular-nums"
                                                     >
                                                         {count}
                                                     </span>
@@ -555,10 +556,13 @@ export function AdminLayout() {
                     )}
                 >
                     <AdminBrand compact={isCollapsed} />
-                    <SidebarToggle
-                        isCollapsed={isCollapsed}
-                        onToggle={() => setIsCollapsed((value) => !value)}
-                    />
+                    <div className="flex shrink-0 items-center gap-1">
+                        <ThemeToggle />
+                        <SidebarToggle
+                            isCollapsed={isCollapsed}
+                            onToggle={() => setIsCollapsed((value) => !value)}
+                        />
+                    </div>
                 </div>
                 {/* Scrolls only as a last resort, on very short windows. The padding keeps
                     focus outlines clear of the scroll box's clipping edge. */}
@@ -584,6 +588,7 @@ export function AdminLayout() {
 
             <header className="sticky top-0 z-40 flex items-center justify-between gap-4 border-b border-line bg-cream/90 px-4 py-3 backdrop-blur lg:hidden">
                 <AdminBrand />
+                <ThemeToggle className="ml-auto shrink-0" />
                 <button
                     type="button"
                     onClick={() => setIsMenuOpen(true)}
@@ -599,7 +604,7 @@ export function AdminLayout() {
                     {pending > 0 ? (
                         <span
                             aria-hidden="true"
-                            className="absolute top-0.5 right-0.5 flex min-w-5 items-center justify-center rounded-full bg-blush-700 px-1 text-[11px] font-bold text-white tabular-nums"
+                            className="absolute top-0.5 right-0.5 flex min-w-5 items-center justify-center rounded-full bg-brand px-1 text-[11px] font-bold text-white tabular-nums"
                         >
                             {pending}
                         </span>

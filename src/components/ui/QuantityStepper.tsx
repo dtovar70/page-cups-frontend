@@ -33,7 +33,7 @@ export function QuantityStepper({
     return (
         <div
             className={cn(
-                'inline-flex items-center gap-1 rounded-full border-2 border-line bg-white p-1',
+                'inline-flex items-center gap-1 rounded-full border-2 border-line bg-surface p-1',
                 className,
             )}
         >

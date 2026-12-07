@@ -44,8 +44,8 @@ export function OrderTimeline({ order }: { order: PublicOrder }) {
                             className={cn(
                                 'relative z-10 flex size-7 shrink-0 items-center justify-center rounded-full border-2 text-xs',
                                 done
-                                    ? 'border-blush-700 bg-blush-700 text-white'
-                                    : 'border-line bg-white text-ink-soft',
+                                    ? 'border-blush-700 bg-brand text-white'
+                                    : 'border-line bg-surface text-ink-soft',
                                 current && 'ring-4 ring-blush-200/70',
                             )}
                         >

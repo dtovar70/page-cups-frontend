@@ -54,7 +54,7 @@ export function SessionTimeoutDialog({
                     dialog.querySelector<HTMLButtonElement>('[data-autofocus]')?.focus()
                 }
             }}
-            className="fixed inset-0 m-auto h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-3xl bg-cream p-0 text-ink shadow-lift backdrop:bg-ink/40 backdrop:backdrop-blur-sm"
+            className="fixed inset-0 m-auto h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-3xl bg-cream p-0 text-ink shadow-lift backdrop:bg-scrim/40 backdrop:backdrop-blur-sm"
         >
             {isOpen ? (
                 <div className="scroll-soft max-h-[calc(100dvh-2rem)] space-y-5 overflow-y-auto overscroll-contain p-6">

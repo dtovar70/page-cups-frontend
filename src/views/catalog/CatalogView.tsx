@@ -140,7 +140,7 @@ export function CatalogView() {
                         >
                             Filtros
                             {activeFilterCount > 0 ? (
-                                <span className="flex min-w-6 items-center justify-center rounded-full bg-blush-700 px-1.5 text-xs font-bold text-white tabular-nums">
+                                <span className="flex min-w-6 items-center justify-center rounded-full bg-brand px-1.5 text-xs font-bold text-white tabular-nums">
                                     <span className="sr-only">(</span>
                                     {activeFilterCount}
                                     <span className="sr-only"> activos)</span>

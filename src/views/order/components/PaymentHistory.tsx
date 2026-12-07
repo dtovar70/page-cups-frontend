@@ -23,7 +23,7 @@ export function PaymentHistory({ payments }: { payments: OrderPayment[] }) {
                     return (
                         <li
                             key={payment.id}
-                            className="space-y-1 rounded-2xl border border-line bg-white px-4 py-3 text-sm"
+                            className="space-y-1 rounded-2xl border border-line bg-surface px-4 py-3 text-sm"
                         >
                             <div className="flex flex-wrap items-center justify-between gap-2">
                                 <span className="font-semibold break-all text-ink">

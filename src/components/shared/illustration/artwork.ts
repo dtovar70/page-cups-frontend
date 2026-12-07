@@ -3,7 +3,6 @@ import type { CSSProperties } from 'react'
 import type { CategorySlug } from '@/@types/product'
 import {
     CATEGORY_SURFACE_CLASS,
-    genericCategoryTheme,
     hasDedicatedArtwork,
     PALETTE,
     type ArtworkCategory,
@@ -43,7 +42,11 @@ export interface CategorySurface {
  */
 export function categorySurface(category: CategorySlug, accent: string): CategorySurface {
     if (hasDedicatedArtwork(category)) return { className: CATEGORY_SURFACE_CLASS[category] }
-    return { style: { backgroundColor: genericCategoryTheme(accent).surface } }
+    return {
+        style: {
+            backgroundColor: `color-mix(in srgb, ${accent} var(--category-tint), var(--color-surface))`,
+        },
+    }
 }
 
 function channel(hex: string, start: number): number {

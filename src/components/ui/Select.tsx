@@ -438,7 +438,7 @@ export function Select({
                         }}
                         className={cn(
                             'absolute z-30 max-h-60 w-max space-y-0.5 overflow-y-auto overscroll-contain',
-                            'animate-select-pop rounded-2xl border-2 border-line bg-white p-1.5 shadow-lift',
+                            'animate-select-pop rounded-2xl border-2 border-line bg-surface p-1.5 shadow-lift',
                             panel.dropUp
                                 ? 'bottom-full mb-2 origin-bottom'
                                 : 'top-full mt-2 origin-top',

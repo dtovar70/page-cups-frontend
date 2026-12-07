@@ -41,7 +41,7 @@ export function OrderPayments({ order }: { order: AdminOrder }) {
                                     'flex flex-col gap-4 rounded-2xl border p-4 sm:flex-row',
                                     payment.status === 'PENDIENTE'
                                         ? 'border-sky-300 bg-sky-50/60'
-                                        : 'border-line bg-white',
+                                        : 'border-line bg-surface',
                                 )}
                             >
                                 {payment.proofPath ? (
@@ -50,7 +50,7 @@ export function OrderPayments({ order }: { order: AdminOrder }) {
                                         title={`Captura del pago ref. ${payment.reference}`}
                                     />
                                 ) : (
-                                    <span className="flex size-24 shrink-0 items-center justify-center rounded-2xl border border-dashed border-line bg-white px-2 text-center text-[11px] text-ink-soft">
+                                    <span className="flex size-24 shrink-0 items-center justify-center rounded-2xl border border-dashed border-line bg-surface px-2 text-center text-[11px] text-ink-soft">
                                         Sin captura
                                     </span>
                                 )}

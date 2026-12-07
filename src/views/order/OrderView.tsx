@@ -34,7 +34,7 @@ const pageClass = 'space-y-8 py-10 lg:py-14'
 function StepTitle({ number, children }: { number: number; children: string }) {
     return (
         <h2 className="flex items-center gap-3 font-display text-xl text-ink">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-blush-700 text-base text-white">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-base text-white">
                 {number}
             </span>
             {children}

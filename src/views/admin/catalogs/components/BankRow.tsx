@@ -57,7 +57,7 @@ export function BankRow({ bank, index, total, isBusy, onMove, onDelete }: BankRo
         <li
             data-bank-code={bank.code}
             className={cn(
-                'rounded-3xl border-2 border-line bg-white shadow-soft',
+                'rounded-3xl border-2 border-line bg-surface shadow-soft',
                 !bank.isActive && 'bg-cream/60',
             )}
         >

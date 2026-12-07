@@ -35,7 +35,7 @@ export function RefundChoice({ value, onChange, reference, onReferenceChange }: 
                 <label
                     key={option.value}
                     className={cn(
-                        'flex cursor-pointer items-start gap-3 rounded-2xl border-2 bg-white px-4 py-3 transition',
+                        'flex cursor-pointer items-start gap-3 rounded-2xl border-2 bg-surface px-4 py-3 transition',
                         value === option.value
                             ? 'border-blush-400'
                             : 'border-line hover:border-blush-200',

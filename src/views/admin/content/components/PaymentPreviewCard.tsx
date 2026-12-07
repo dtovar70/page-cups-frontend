@@ -35,7 +35,7 @@ export function PaymentPreviewCard({ payment }: PaymentPreviewCardProps) {
                 </div>
                 <dl className="grid grid-cols-1 gap-3 @md:grid-cols-2">
                     {rows.map((row) => (
-                        <div key={row.label} className="min-w-0 rounded-2xl bg-white px-4 py-2.5">
+                        <div key={row.label} className="min-w-0 rounded-2xl bg-surface px-4 py-2.5">
                             <dt className="text-xs text-ink-soft">{row.label}</dt>
                             <dd
                                 className={cn(

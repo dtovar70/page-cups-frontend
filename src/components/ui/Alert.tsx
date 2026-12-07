@@ -61,7 +61,7 @@ export function Alert({
                     type="button"
                     onClick={onDismiss}
                     aria-label="Cerrar mensaje"
-                    className="-my-1 -mr-2 grid size-7 shrink-0 place-items-center rounded-full text-ink-soft transition hover:bg-white/70 hover:text-ink focus-visible:outline-2 focus-visible:outline-blush-400"
+                    className="-my-1 -mr-2 grid size-7 shrink-0 place-items-center rounded-full text-ink-soft transition hover:bg-surface/70 hover:text-ink focus-visible:outline-2 focus-visible:outline-blush-400"
                 >
                     <X aria-hidden="true" className="size-4" />
                 </button>

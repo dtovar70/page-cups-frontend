@@ -236,7 +236,7 @@ export function ProductForm({ mode, initialValues, onSubmit }: ProductFormProps)
                                         shouldValidate: true,
                                     })
                                 }
-                                className="size-11 cursor-pointer rounded-full border-2 border-line bg-white p-1"
+                                className="size-11 cursor-pointer rounded-full border-2 border-line bg-surface p-1"
                             />
                         </label>
                         <Input
@@ -484,7 +484,7 @@ export function ProductForm({ mode, initialValues, onSubmit }: ProductFormProps)
                                                     'rounded-full border-2 px-3.5 py-1.5 text-sm font-semibold transition focus-visible:ring-2 focus-visible:ring-blush-400 focus-visible:ring-offset-2',
                                                     isOn
                                                         ? 'border-blush-400 bg-blush-100 text-blush-700'
-                                                        : 'border-line bg-white text-ink-soft hover:border-blush-200',
+                                                        : 'border-line bg-surface text-ink-soft hover:border-blush-200',
                                                 )}
                                             >
                                                 {PRODUCT_TAG_LABELS[tag]}
@@ -501,7 +501,7 @@ export function ProductForm({ mode, initialValues, onSubmit }: ProductFormProps)
                     <h2 className="text-sm font-semibold text-ink">
                         Vista previa de la ilustración
                     </h2>
-                    <div className="flex justify-center rounded-2xl bg-white p-4">
+                    <div className="flex justify-center rounded-2xl bg-surface p-4">
                         {category ? (
                             <ProductIllustration
                                 category={category}

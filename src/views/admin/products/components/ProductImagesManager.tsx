@@ -21,7 +21,7 @@ const MAX_FILE_BYTES = 5 * 1024 * 1024
 const MAX_FILES_PER_UPLOAD = 8
 
 const iconButtonClass =
-    'flex size-9 items-center justify-center rounded-full bg-white/95 text-ink shadow-soft transition hover:bg-blush-100 focus-visible:ring-2 focus-visible:ring-blush-400 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-40'
+    'flex size-9 items-center justify-center rounded-full bg-surface/95 text-ink shadow-soft transition hover:bg-blush-100 focus-visible:ring-2 focus-visible:ring-blush-400 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-40'
 
 /** Client-side check so a bad batch fails fast, with a message that names the file. */
 function validateFiles(files: File[]): string | null {
@@ -151,7 +151,7 @@ export function ProductImagesManager({ product }: ProductImagesManagerProps) {
                     <>
                         <span
                             aria-hidden="true"
-                            className="flex size-12 items-center justify-center rounded-full bg-white text-blush-500 shadow-soft"
+                            className="flex size-12 items-center justify-center rounded-full bg-surface text-blush-500 shadow-soft"
                         >
                             <UploadCloud className="size-6" />
                         </span>
@@ -211,25 +211,27 @@ export function ProductImagesManager({ product }: ProductImagesManagerProps) {
                                 handleThumbDrop(image.id)
                             }}
                             className={cn(
-                                'group relative overflow-hidden rounded-2xl border-2 bg-white transition',
+                                'group relative overflow-hidden rounded-2xl border-2 bg-surface transition',
                                 draggedId === image.id
                                     ? 'border-blush-400 opacity-50'
                                     : 'border-line',
                                 !isBusy && 'cursor-grab active:cursor-grabbing',
                             )}
                         >
-                            <img
-                                src={cldUrl(image.url, 480)}
-                                srcSet={cldSrcSet(image.url, [160, 320, 480])}
-                                sizes="(min-width: 640px) 10rem, 45vw"
-                                alt={image.alt ?? `Foto ${index + 1} de ${product.name}`}
-                                loading="lazy"
-                                decoding="async"
-                                draggable={false}
-                                className="aspect-square w-full object-cover"
-                            />
+                            <div className="product-plate aspect-square w-full p-[8%]">
+                                <img
+                                    src={cldUrl(image.url, 480)}
+                                    srcSet={cldSrcSet(image.url, [160, 320, 480])}
+                                    sizes="(min-width: 640px) 10rem, 45vw"
+                                    alt={image.alt ?? `Foto ${index + 1} de ${product.name}`}
+                                    loading="lazy"
+                                    decoding="async"
+                                    draggable={false}
+                                    className="size-full object-contain mix-blend-multiply"
+                                />
+                            </div>
 
-                            <span className="absolute top-2 left-2 flex items-center gap-1 rounded-full bg-white/95 px-2 py-0.5 text-xs font-bold text-ink shadow-soft">
+                            <span className="absolute top-2 left-2 flex items-center gap-1 rounded-full bg-surface/95 px-2 py-0.5 text-xs font-bold text-ink shadow-soft">
                                 <GripVertical
                                     aria-hidden="true"
                                     className="size-3.5 text-ink-soft"

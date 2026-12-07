@@ -64,7 +64,7 @@ function Segmented<T extends string>({
                             className={cn(
                                 'flex h-9 items-center justify-center gap-1.5 rounded-full px-2 text-sm transition focus-visible:ring-2 focus-visible:ring-blush-400 focus-visible:outline-none disabled:opacity-50',
                                 checked
-                                    ? 'bg-white font-semibold text-ink shadow-soft'
+                                    ? 'bg-surface font-semibold text-ink shadow-soft'
                                     : 'text-ink-soft hover:text-ink',
                             )}
                         >
@@ -130,7 +130,7 @@ export function DesignTextControls({ value, onChange, disabled = false }: Design
                                 disabled={disabled}
                                 onClick={() => onChange({ font: font.id })}
                                 className={cn(
-                                    'truncate rounded-xl border-2 bg-white px-2 py-1.5 text-lg leading-tight transition focus-visible:ring-2 focus-visible:ring-blush-400 focus-visible:outline-none disabled:opacity-50',
+                                    'truncate rounded-xl border-2 bg-surface px-2 py-1.5 text-lg leading-tight transition focus-visible:ring-2 focus-visible:ring-blush-400 focus-visible:outline-none disabled:opacity-50',
                                     checked
                                         ? 'border-blush-400 text-ink'
                                         : 'border-line text-ink-soft hover:border-blush-200',
@@ -181,7 +181,7 @@ export function DesignTextControls({ value, onChange, disabled = false }: Design
                                         aria-hidden="true"
                                         className={cn(
                                             'size-4',
-                                            isDarkHex(color.hex) ? 'text-white' : 'text-ink',
+                                            isDarkHex(color.hex) ? 'text-white' : 'text-on-pastel',
                                         )}
                                     />
                                 ) : null}
@@ -200,7 +200,7 @@ export function DesignTextControls({ value, onChange, disabled = false }: Design
                         disabled={disabled}
                         onChange={(event) => onChange({ color: event.target.value.toUpperCase() })}
                         className={cn(
-                            'size-8 cursor-pointer rounded-full border border-line bg-white p-0.5',
+                            'size-8 cursor-pointer rounded-full border border-line bg-surface p-0.5',
                             !isPreset && 'ring-2 ring-blush-500 ring-offset-2 ring-offset-cream',
                         )}
                     />
@@ -219,7 +219,7 @@ export function DesignTextControls({ value, onChange, disabled = false }: Design
                             setHexDraft(withHash)
                             if (HEX.test(withHash)) onChange({ color: withHash })
                         }}
-                        className="h-9 w-24 rounded-full border-2 border-line bg-white px-3 font-mono text-sm text-ink uppercase focus-visible:border-blush-300 focus-visible:outline-none"
+                        className="h-9 w-24 rounded-full border-2 border-line bg-surface px-3 font-mono text-sm text-ink uppercase focus-visible:border-blush-300 focus-visible:outline-none"
                     />
                 </div>
             </div>

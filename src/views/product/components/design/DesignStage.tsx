@@ -259,7 +259,7 @@ export function DesignStage({
         <div
             className={cn(
                 'overflow-hidden rounded-3xl border border-line',
-                photo ? 'bg-white' : wrap ? 'bg-blush-50' : surface.className,
+                photo ? 'bg-photo' : wrap ? 'bg-blush-50' : surface.className,
             )}
             style={photo || wrap ? undefined : surface.style}
         >
@@ -317,7 +317,7 @@ export function DesignStage({
                     )}
                 </div>
                 {photo && failedPhoto === photo.url ? (
-                    <p className="absolute inset-x-4 top-4 rounded-2xl bg-white/90 px-3 py-2 text-center text-xs text-ink-soft shadow-soft">
+                    <p className="absolute inset-x-4 top-4 rounded-2xl bg-surface/90 px-3 py-2 text-center text-xs text-ink-soft shadow-soft">
                         No pudimos cargar la foto del producto. Igual puedes armar tu diseño en el
                         área de impresión.
                     </p>
@@ -366,7 +366,7 @@ export function DesignStage({
                     {wrap ? (
                         <WrapGuides template={template} dark={isDarkHex(bodyHex)} />
                     ) : (
-                        <span className="absolute -top-5 left-1/2 -translate-x-1/2 rounded-full bg-white/90 px-2 text-[10px] font-semibold whitespace-nowrap text-blush-700 shadow-soft">
+                        <span className="absolute -top-5 left-1/2 -translate-x-1/2 rounded-full bg-surface/90 px-2 text-[10px] font-semibold whitespace-nowrap text-blush-700 shadow-soft">
                             Área de impresión
                         </span>
                     )}

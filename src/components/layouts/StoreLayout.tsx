@@ -4,6 +4,7 @@ import { CartDrawer } from '@/components/layouts/CartDrawer'
 import { Footer } from '@/components/layouts/Footer'
 import { Header } from '@/components/layouts/Header'
 import { MobileMenu } from '@/components/layouts/MobileMenu'
+import { FlyToCartLayer } from '@/components/shared/FlyToCartLayer'
 import { Marquee } from '@/components/shared/Marquee'
 import { ScrollToTop } from '@/components/route/ScrollToTop'
 import { useFillPlaceholders, useSiteContent } from '@/utils/hooks/useSiteContent'
@@ -27,6 +28,7 @@ export function StoreLayout() {
 
             <CartDrawer />
             <MobileMenu />
+            <FlyToCartLayer />
         </div>
     )
 }

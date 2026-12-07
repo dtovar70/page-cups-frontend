@@ -10,6 +10,21 @@ npm run build      # typecheck + production build
 npm run lint
 ```
 
+## Producción
+
+En Cloudflare Pages, usa `npm run build`, el directorio `dist` y `VITE_API_URL` con la URL HTTPS
+de la API incluido `/api`. Configura `CORS_ORIGIN` en el backend con el origen exacto de la tienda.
+Para que el navegador comparta el contexto de la cookie de sesión del panel, usa HTTPS en la
+tienda y en la API bajo el mismo dominio registrable, como `tienda.ejemplo.com` y `api.ejemplo.com`.
+
+El frontend también se puede servir en Docker. Nginx entrega `index.html` para las rutas de
+React Router y mantiene las reglas de caché de la compilación.
+
+```bash
+docker build --build-arg VITE_API_URL=https://api.ejemplo.com/api -t manada-russo-web .
+docker run -d --name manada-russo-web -p 127.0.0.1:8080:80 manada-russo-web
+```
+
 ## Orders and payments (Phase 3)
 
 - **Cart and checkout** show the USD total plus an approximate bolívar amount with the current

@@ -37,7 +37,7 @@ export function RolePermissionsTable({ className }: { className?: string }) {
     return (
         <details
             className={cn(
-                'group overflow-hidden rounded-3xl border border-line bg-white shadow-soft',
+                'group overflow-hidden rounded-3xl border border-line bg-surface shadow-soft',
                 className,
             )}
         >

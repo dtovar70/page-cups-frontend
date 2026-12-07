@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import { ThemeToggle } from '@/components/layouts/ThemeToggle'
 import { Card } from '@/components/ui'
 import { appConfig } from '@/configs/app.config'
 
@@ -15,6 +16,7 @@ export interface AdminAuthCardProps {
 export function AdminAuthCard({ title, subtitle, children, footer }: AdminAuthCardProps) {
     return (
         <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-cream px-4 py-12">
+            <ThemeToggle className="absolute top-4 right-4 z-10" />
             <span
                 aria-hidden="true"
                 className="absolute top-1/4 -left-24 size-80 rounded-full bg-sky-200 opacity-50 blur-3xl"

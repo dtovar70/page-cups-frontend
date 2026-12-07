@@ -115,7 +115,7 @@ export function SortableList({
                                 move(from, index)
                             }}
                             className={cn(
-                                'rounded-3xl border-2 bg-white p-3 transition sm:p-4',
+                                'rounded-3xl border-2 bg-surface p-3 transition sm:p-4',
                                 draggedIndex !== null &&
                                     overIndex === index &&
                                     draggedIndex !== index

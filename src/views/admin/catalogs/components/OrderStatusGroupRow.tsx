@@ -45,7 +45,7 @@ export function OrderStatusGroupRow({
     const isLast = index === total - 1
 
     return (
-        <li className="rounded-3xl border-2 border-line bg-white shadow-soft">
+        <li className="rounded-3xl border-2 border-line bg-surface shadow-soft">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 p-3 sm:p-4">
                 <div className="flex min-w-0 flex-1 basis-60 items-center gap-3">
                     <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-cream text-sm font-bold text-ink">

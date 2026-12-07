@@ -46,7 +46,7 @@ function placementText(layer: AdminDesignLayer): string {
 function ImageLayerRow({ layer }: { layer: Extract<AdminDesignLayer, { type: 'image' }> }) {
     const dpi = DPI_BADGE[layer.dpiLevel]
     return (
-        <li className="flex items-start gap-2.5 rounded-xl border border-line bg-white p-2">
+        <li className="flex items-start gap-2.5 rounded-xl border border-line bg-surface p-2">
             <img
                 src={AdminOrderService.designUrl(layer.viewPath)}
                 alt={`Imagen ${layer.number}`}
@@ -82,7 +82,7 @@ function TextLayerRow({ layer }: { layer: Extract<AdminDesignLayer, { type: 'tex
     const font = designFont(layer.font as DesignFontId)
     const outline = TEXT_OUTLINE_OPTIONS.find((option) => option.value === layer.outline)
     return (
-        <li className="flex items-start gap-2.5 rounded-xl border border-line bg-white p-2">
+        <li className="flex items-start gap-2.5 rounded-xl border border-line bg-surface p-2">
             <span
                 aria-hidden="true"
                 className="flex size-14 shrink-0 items-center justify-center rounded-lg border border-line bg-[repeating-conic-gradient(#f0e4ec_0_25%,#fff_0_50%)] bg-[length:12px_12px] text-2xl"

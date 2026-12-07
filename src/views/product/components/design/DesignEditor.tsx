@@ -123,7 +123,7 @@ export function DesignEditor(props: DesignEditorProps) {
             onClose={(event) => {
                 if (event.target === event.currentTarget && isOpen) onClose()
             }}
-            className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-cream p-0 text-ink backdrop:bg-ink/50 backdrop:backdrop-blur-sm sm:m-auto sm:h-[min(92dvh,58rem)] sm:w-[calc(100%-2rem)] sm:max-w-5xl sm:rounded-3xl sm:shadow-lift"
+            className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-cream p-0 text-ink backdrop:bg-scrim/50 backdrop:backdrop-blur-sm sm:m-auto sm:h-[min(92dvh,58rem)] sm:w-[calc(100%-2rem)] sm:max-w-5xl sm:rounded-3xl sm:shadow-lift"
         >
             {isOpen ? <EditorBody {...props} titleId={titleId} /> : null}
         </dialog>
@@ -609,7 +609,7 @@ function EditorBody({
                                             className={cn(
                                                 'flex h-9 items-center justify-center gap-1.5 rounded-full px-3 text-sm transition focus-visible:ring-2 focus-visible:ring-blush-400 focus-visible:outline-none',
                                                 checked
-                                                    ? 'bg-white font-semibold text-ink shadow-soft'
+                                                    ? 'bg-surface font-semibold text-ink shadow-soft'
                                                     : 'text-ink-soft hover:text-ink',
                                             )}
                                         >
@@ -645,7 +645,7 @@ function EditorBody({
                                     print={template}
                                     bodyColor={mugColor}
                                     redrawKey={fontsVersion}
-                                    className="rounded-3xl border border-line bg-white py-2"
+                                    className="rounded-3xl border border-line bg-surface py-2"
                                 />
                             ) : null}
                             <div className={cn(is3d && 'hidden')}>
@@ -664,7 +664,7 @@ function EditorBody({
                                 />
                             </div>
                             {isDecoding ? (
-                                <div className="absolute inset-0 flex items-center justify-center rounded-3xl bg-white/60">
+                                <div className="absolute inset-0 flex items-center justify-center rounded-3xl bg-surface/60">
                                     <Spinner
                                         size="lg"
                                         className="text-blush-500"
@@ -740,7 +740,7 @@ function EditorBody({
                                         'flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-dashed px-4 py-8 text-center transition',
                                         isOver
                                             ? 'border-blush-400 bg-blush-50'
-                                            : 'border-line bg-white hover:border-blush-200',
+                                            : 'border-line bg-surface hover:border-blush-200',
                                     )}
                                 >
                                     <ImageUp aria-hidden="true" className="size-8 text-blush-500" />
@@ -788,7 +788,7 @@ function EditorBody({
                         {selected ? (
                             <section
                                 aria-label={`Ajustes de ${layerLabel(layers, selected)}`}
-                                className="space-y-4 rounded-2xl border-2 border-line bg-white/60 p-3"
+                                className="space-y-4 rounded-2xl border-2 border-line bg-surface/60 p-3"
                             >
                                 <p className="text-sm font-semibold text-ink">
                                     {layerLabel(layers, selected)}

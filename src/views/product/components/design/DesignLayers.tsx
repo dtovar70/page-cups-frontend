@@ -57,7 +57,7 @@ function Thumbnail({ layer }: { layer: EditorLayer }) {
             <img
                 src={layer.image.url}
                 alt=""
-                className="size-11 shrink-0 rounded-lg border border-line bg-white object-contain"
+                className="size-11 shrink-0 rounded-lg border border-line bg-surface object-contain"
             />
         )
     }
@@ -121,7 +121,7 @@ export function DesignLayers({
                             <li
                                 key={layer.id}
                                 className={cn(
-                                    'flex items-center gap-1 rounded-2xl border-2 bg-white p-1.5 transition',
+                                    'flex items-center gap-1 rounded-2xl border-2 bg-surface p-1.5 transition',
                                     isSelected ? 'border-blush-400' : 'border-line',
                                 )}
                             >

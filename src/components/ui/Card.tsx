@@ -6,7 +6,7 @@ import { cn } from '@/utils/cn'
 const cardVariants = cva('rounded-3xl border transition duration-300', {
     variants: {
         tone: {
-            white: 'border-line bg-white',
+            white: 'border-line bg-surface',
             cream: 'border-line bg-cream',
             blush: 'border-blush-100 bg-blush-50',
             sky: 'border-sky-100 bg-sky-50',

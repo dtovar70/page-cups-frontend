@@ -8,11 +8,11 @@ const stickerVariants = cva(
     {
         variants: {
             tone: {
-                blush: 'bg-blush-700 text-white',
-                sky: 'bg-sky-400 text-white',
-                butter: 'bg-butter-400 text-ink',
-                mint: 'bg-mint-400 text-ink',
-                lilac: 'bg-lilac-400 text-white',
+                blush: 'bg-brand text-white',
+                sky: 'bg-sky-400 text-on-pastel',
+                butter: 'bg-butter-400 text-on-pastel',
+                mint: 'bg-mint-400 text-on-pastel',
+                lilac: 'bg-lilac-400 text-on-pastel',
             },
             size: {
                 sm: 'px-3 py-1 text-xs',

@@ -190,7 +190,7 @@ export function OrderLookupView() {
 
 function HelpItem({ icon, children }: { icon: ReactNode; children: ReactNode }) {
     return (
-        <li className="flex items-start gap-4 rounded-3xl border border-line bg-white/70 p-4">
+        <li className="flex items-start gap-4 rounded-3xl border border-line bg-surface/70 p-4">
             <span
                 aria-hidden="true"
                 className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blush-100 text-blush-600"

@@ -40,7 +40,7 @@ const cellClass = 'px-4 py-3 align-middle'
  * Pinned to the right edge of the scroll area, so edit/delete stay on screen even if the
  * table ever has to scroll sideways. It needs its own background to cover what slides under.
  */
-const actionsCellClass = 'sticky right-0 bg-white px-3 transition group-hover:bg-cream'
+const actionsCellClass = 'sticky right-0 bg-surface px-3 transition group-hover:bg-cream'
 
 /** "S: 3 · M: 0" on hover; the stock shown is their sum. */
 function stockBreakdown(product: AdminProduct): string | undefined {

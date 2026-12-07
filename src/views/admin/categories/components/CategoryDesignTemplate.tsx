@@ -246,7 +246,7 @@ export function CategoryDesignTemplate({ category }: CategoryDesignTemplateProps
                                     'flex h-10 items-center gap-2 rounded-full border-2 px-3 text-sm font-semibold transition focus-visible:ring-2 focus-visible:ring-blush-400 disabled:cursor-default',
                                     isSelected
                                         ? 'border-blush-400 bg-blush-50 text-ink'
-                                        : 'border-line bg-white text-ink-soft hover:border-blush-200',
+                                        : 'border-line bg-surface text-ink-soft hover:border-blush-200',
                                 )}
                             >
                                 <Swatch hex={color.hex} className="size-5" />
@@ -405,7 +405,7 @@ function AddColorForm({ slug, colors, isFirst, onAdded }: AddColorFormProps) {
         <form
             onSubmit={submit}
             noValidate
-            className="space-y-4 rounded-2xl border border-line bg-white p-4"
+            className="space-y-4 rounded-2xl border border-line bg-surface p-4"
         >
             <div className="grid items-start gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
                 <Input
@@ -492,7 +492,7 @@ function HexField({
                 value={toColorInputValue(value)}
                 onChange={(event) => onChange(event.target.value.toUpperCase())}
                 disabled={disabled}
-                className="mt-7 size-11 shrink-0 cursor-pointer rounded-full border-2 border-line bg-white p-1"
+                className="mt-7 size-11 shrink-0 cursor-pointer rounded-full border-2 border-line bg-surface p-1"
             />
             <div className="w-32">
                 <Input

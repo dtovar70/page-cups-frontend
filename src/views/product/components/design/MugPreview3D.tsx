@@ -262,7 +262,7 @@ export function MugPreview3D({
         width: `min(100%, calc(var(--stage-max-h, 60dvh) * ${MUG_SCENE_ASPECT}))`,
     }
     const buttonClass =
-        'flex h-9 items-center justify-center gap-1 rounded-full bg-white px-3 text-sm font-semibold text-ink shadow-soft transition hover:bg-blush-50 focus-visible:ring-2 focus-visible:ring-blush-400 focus-visible:outline-none'
+        'flex h-9 items-center justify-center gap-1 rounded-full bg-surface px-3 text-sm font-semibold text-ink shadow-soft transition hover:bg-blush-50 focus-visible:ring-2 focus-visible:ring-blush-400 focus-visible:outline-none'
 
     return (
         <div className={cn('space-y-2', className)}>

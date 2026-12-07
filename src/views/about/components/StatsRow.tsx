@@ -18,7 +18,7 @@ export function StatsRow({ stats }: StatsRowProps) {
     return (
         <dl
             className={cn(
-                'grid gap-6 rounded-blob border border-line bg-white px-6 py-10 shadow-soft',
+                'grid gap-6 rounded-blob border border-line bg-surface px-6 py-10 shadow-soft',
                 stats.length === 1 ? 'grid-cols-1' : 'grid-cols-2',
                 WIDE_COLUMNS[stats.length] ?? 'lg:grid-cols-4',
             )}

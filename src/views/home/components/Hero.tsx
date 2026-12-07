@@ -77,7 +77,7 @@ export function Hero() {
                     transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
                     className="relative mx-auto w-full max-w-md lg:max-w-lg"
                 >
-                    <div className="rounded-blob border border-line bg-white/70 p-6 shadow-lift backdrop-blur-sm">
+                    <div className="rounded-blob border border-line bg-surface/70 p-6 shadow-lift backdrop-blur-sm">
                         <ProductIllustration
                             category="mugs"
                             color={PALETTE.blush300}
@@ -86,7 +86,7 @@ export function Hero() {
                         />
                     </div>
 
-                    <div className="absolute -bottom-8 -left-4 w-36 rounded-3xl border border-line bg-white p-3 shadow-soft sm:w-44">
+                    <div className="absolute -bottom-8 -left-4 w-36 rounded-3xl border border-line bg-surface p-3 shadow-soft sm:w-44">
                         <ProductIllustration
                             category="tees"
                             color={PALETTE.sky300}
@@ -95,7 +95,7 @@ export function Hero() {
                         />
                     </div>
 
-                    <div className="absolute -top-6 -right-2 w-28 rounded-3xl border border-line bg-white p-3 shadow-soft sm:w-32">
+                    <div className="absolute -top-6 -right-2 w-28 rounded-3xl border border-line bg-surface p-3 shadow-soft sm:w-32">
                         <ProductIllustration
                             category="keychains"
                             color={PALETTE.lilac400}

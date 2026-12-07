@@ -51,7 +51,7 @@ export function StickyAddToCartBar({
             aria-hidden={!isVisible}
             inert={!isVisible}
             className={cn(
-                'fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-lift backdrop-blur transition-transform duration-300 motion-reduce:transition-none lg:hidden',
+                'fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-lift backdrop-blur transition-transform duration-300 motion-reduce:transition-none lg:hidden',
                 isVisible ? 'translate-y-0' : 'translate-y-full',
             )}
         >

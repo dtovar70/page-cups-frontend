@@ -23,7 +23,7 @@ const TONE_CLASS: Record<MessageTone, string> = {
     sky: 'border-sky-300 bg-sky-50',
     mint: 'border-mint-400/60 bg-mint-200/40',
     blush: 'border-blush-300 bg-blush-50',
-    neutral: 'border-line bg-white',
+    neutral: 'border-line bg-surface',
 }
 
 /**
@@ -89,7 +89,7 @@ export function StatusMessage({ order, late = false }: StatusMessageProps) {
             role="status"
             className={cn('flex items-start gap-4 rounded-3xl border-2 p-5', TONE_CLASS[tone])}
         >
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-ink shadow-soft">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-surface text-ink shadow-soft">
                 <Icon aria-hidden="true" className="size-5" />
             </span>
             <div className="min-w-0 space-y-1">

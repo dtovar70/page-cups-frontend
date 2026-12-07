@@ -59,7 +59,7 @@ export function MobilePrefixRow({
         <li
             data-prefix-code={prefix.code}
             className={cn(
-                'rounded-3xl border-2 border-line bg-white shadow-soft',
+                'rounded-3xl border-2 border-line bg-surface shadow-soft',
                 !prefix.isActive && 'bg-cream/60',
             )}
         >

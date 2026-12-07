@@ -17,7 +17,7 @@ const chipVariants = cva(
         variants: {
             isSelected: {
                 true: 'border-blush-400 bg-blush-100 text-blush-700',
-                false: 'border-line bg-white text-ink-soft hover:border-blush-200 hover:text-ink',
+                false: 'border-line bg-surface text-ink-soft hover:border-blush-200 hover:text-ink',
             },
         },
         defaultVariants: { isSelected: false },

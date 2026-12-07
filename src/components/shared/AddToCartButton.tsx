@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Check, ShoppingBag } from 'lucide-react'
 
 import type { CartDesign } from '@/@types/design'
 import type { Product } from '@/@types/product'
 import { Button, type ButtonProps } from '@/components/ui'
-import { useCartActions, useCartItems } from '@/store/cartStore'
+import { DesignService } from '@/services/DesignService'
+import { useCartActions, useCartItems, useCartStore } from '@/store/cartStore'
 import { useCartDrawer } from '@/store/uiStore'
 import { cartUnitsOf } from '@/utils/cartAvailability'
+import { flyToCart } from '@/utils/flyToCart'
 import { stockOf } from '@/utils/productStock'
 
 const CONFIRMATION_MS = 1600
@@ -51,14 +53,24 @@ export function AddToCartButton({
 
     useEffect(() => () => clearTimeout(timeoutRef.current), [])
 
-    const handleClick = () => {
+    const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+        const before = useCartStore.getState().items
         addItem(product, variantId, quantity, personalization, design)
+        const items = useCartStore.getState().items
+        if (items === before) return
+
+        flyToCart({
+            trigger: event.currentTarget,
+            productId: product.id,
+            productName: product.name,
+            cartCount: items.reduce((sum, item) => sum + item.quantity, 0),
+            designPreview: design ? DesignService.url(design.previewPath) : undefined,
+            onLand: openDrawerOnAdd ? open : undefined,
+        })
         onAdded?.()
         setIsConfirming(true)
         clearTimeout(timeoutRef.current)
         timeoutRef.current = setTimeout(() => setIsConfirming(false), CONFIRMATION_MS)
-
-        if (openDrawerOnAdd) open()
     }
 
     const variant = product.variants.find((candidate) => candidate.id === variantId)

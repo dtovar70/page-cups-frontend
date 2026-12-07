@@ -40,7 +40,7 @@ const headerCellClass =
     'px-3 py-3 text-left text-xs font-bold tracking-wide text-ink-soft uppercase first:pl-4'
 const cellClass = 'px-3 py-3 align-middle first:pl-4'
 /** Pinned to the right edge, like the products list, with its own background. */
-const actionsCellClass = 'sticky right-0 bg-white px-3 transition group-hover:bg-cream'
+const actionsCellClass = 'sticky right-0 bg-surface px-3 transition group-hover:bg-cream'
 
 function isStatus(value: string | null): value is OrderStatus {
     return value !== null && (ORDER_STATUSES as readonly string[]).includes(value)
@@ -69,7 +69,7 @@ function FilterChip({
     label: string
 }) {
     return (
-        <span className="inline-flex max-w-full items-center gap-1 rounded-full border-2 border-line bg-white py-0.5 pr-1 pl-3 text-sm text-ink">
+        <span className="inline-flex max-w-full items-center gap-1 rounded-full border-2 border-line bg-surface py-0.5 pr-1 pl-3 text-sm text-ink">
             <span className="truncate">{children}</span>
             <button
                 type="button"
@@ -357,7 +357,7 @@ export function AdminOrdersView() {
                                 />
                             )}
                             Reembolsos pendientes
-                            <span className="min-w-6 rounded-full bg-white px-1.5 py-0.5 text-center text-xs font-bold tabular-nums">
+                            <span className="min-w-6 rounded-full bg-surface px-1.5 py-0.5 text-center text-xs font-bold tabular-nums">
                                 {pendingRefunds}
                             </span>
                         </button>

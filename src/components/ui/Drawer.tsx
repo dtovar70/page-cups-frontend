@@ -121,7 +121,7 @@ export function Drawer({ isOpen, onClose, title, side = 'right', children, foote
                 aria-label="Cerrar el panel"
                 onClick={onClose}
                 className={cn(
-                    'absolute inset-0 cursor-default bg-ink/40 backdrop-blur-sm transition-opacity duration-300 motion-reduce:transition-none',
+                    'absolute inset-0 cursor-default bg-scrim/40 backdrop-blur-sm transition-opacity duration-300 motion-reduce:transition-none',
                     isOpen ? 'opacity-100' : 'opacity-0',
                 )}
             />

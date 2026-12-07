@@ -40,9 +40,11 @@ export function DesignSummary({
     onView3d,
 }: DesignSummaryProps) {
     return (
-        <div className="flex items-center gap-3 rounded-2xl border-2 border-lilac-200 bg-white p-3">
+        <div className="flex items-center gap-3 rounded-2xl border-2 border-lilac-200 bg-surface p-3">
             <img
+                data-cart-design-preview=""
                 src={previewUrl}
+                referrerPolicy="no-referrer"
                 alt="Vista previa de tu diseño"
                 className="aspect-[6/5] w-24 shrink-0 rounded-xl bg-blush-50 object-contain"
             />

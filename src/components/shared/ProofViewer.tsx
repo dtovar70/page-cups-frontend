@@ -44,7 +44,7 @@ export function ProofViewer({ src, title, thumbLabel = 'Ver captura' }: ProofVie
 
     if (failed) {
         return (
-            <span className="flex size-24 flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-line bg-white p-2 text-center text-[11px] text-ink-soft">
+            <span className="flex size-24 flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-line bg-surface p-2 text-center text-[11px] text-ink-soft">
                 <ImageOff aria-hidden="true" className="size-5" />
                 No se pudo cargar
             </span>
@@ -56,7 +56,7 @@ export function ProofViewer({ src, title, thumbLabel = 'Ver captura' }: ProofVie
             <button
                 type="button"
                 onClick={() => setIsOpen(true)}
-                className="group relative size-24 shrink-0 overflow-hidden rounded-2xl border border-line bg-white focus-visible:ring-2 focus-visible:ring-blush-400 focus-visible:ring-offset-2"
+                className="group relative size-24 shrink-0 overflow-hidden rounded-2xl border border-line bg-surface focus-visible:ring-2 focus-visible:ring-blush-400 focus-visible:ring-offset-2"
                 aria-label={`Ver ${title.toLowerCase()}`}
             >
                 <img
@@ -66,7 +66,7 @@ export function ProofViewer({ src, title, thumbLabel = 'Ver captura' }: ProofVie
                     onError={() => setFailed(true)}
                     className="size-full object-cover transition group-hover:scale-105"
                 />
-                <span className="absolute inset-x-0 bottom-0 bg-ink/60 py-0.5 text-[11px] font-semibold text-white">
+                <span className="absolute inset-x-0 bottom-0 bg-scrim/60 py-0.5 text-[11px] font-semibold text-white">
                     {thumbLabel}
                 </span>
             </button>
@@ -91,7 +91,7 @@ export function ProofViewer({ src, title, thumbLabel = 'Ver captura' }: ProofVie
                     event.stopPropagation()
                     if (event.target === event.currentTarget) close()
                 }}
-                className="fixed inset-0 m-auto h-[min(90vh,56rem)] w-[calc(100%-2rem)] max-w-3xl overflow-hidden rounded-3xl bg-cream p-0 text-ink shadow-lift backdrop:bg-ink/60 backdrop:backdrop-blur-sm"
+                className="fixed inset-0 m-auto h-[min(90vh,56rem)] w-[calc(100%-2rem)] max-w-3xl overflow-hidden rounded-3xl bg-cream p-0 text-ink shadow-lift backdrop:bg-scrim/60 backdrop:backdrop-blur-sm"
             >
                 {isOpen ? (
                     <div className="flex h-full flex-col">

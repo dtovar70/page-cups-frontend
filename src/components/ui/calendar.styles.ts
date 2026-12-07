@@ -41,4 +41,4 @@ export const CALENDAR_CLASSES: Partial<ClassNames> = {
 
 /** A picked day on its own: the solid blush dot (also the ends of a range). */
 export const CALENDAR_SELECTED_DAY_CLASS =
-    '[&>button]:bg-blush-700 [&>button]:text-white [&>button]:hover:bg-blush-800 [&>button]:hover:text-white'
+    '[&>button]:bg-brand [&>button]:text-white [&>button]:hover:bg-brand-hover [&>button]:hover:text-white'

@@ -30,7 +30,7 @@ export function Footer() {
     const [emailUser, emailDomain] = contact.email.split('@')
 
     return (
-        <footer className="mt-20 border-t border-line bg-white">
+        <footer className="mt-20 border-t border-line bg-surface">
             <div
                 className={cn(
                     CONTAINER,

@@ -83,7 +83,7 @@ export function SectionFormLayout<F extends FieldValues>({
                 <Card
                     padding="sm"
                     elevation="lift"
-                    className="space-y-3 bg-white/95 backdrop-blur-sm"
+                    className="space-y-3 bg-surface/95 backdrop-blur-sm"
                 >
                     {state.serverError ? <Alert>{state.serverError}</Alert> : null}
                     {!state.serverError && hasErrors ? (

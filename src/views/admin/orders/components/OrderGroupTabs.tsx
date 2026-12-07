@@ -17,7 +17,7 @@ const SKELETON_TABS = 5
  * 42rem fits the whole row with two-digit counts.
  */
 const TABLIST_CLASS =
-    'flex flex-wrap gap-1 rounded-3xl border-2 border-line bg-white p-1 @2xl:w-max @2xl:flex-nowrap @2xl:rounded-full'
+    'flex flex-wrap gap-1 rounded-3xl border-2 border-line bg-surface p-1 @2xl:w-max @2xl:flex-nowrap @2xl:rounded-full'
 /** Narrow, each pill grows from 9.5rem: two per row on phones, three on wider containers. */
 const TAB_SIZE_CLASS = 'flex-[1_1_9.5rem] @2xl:flex-none'
 
@@ -128,9 +128,9 @@ export function OrderGroupTabs({
                                     className={cn(
                                         'min-w-6 rounded-full px-1.5 py-0.5 text-center text-xs font-bold tabular-nums',
                                         isUrgent
-                                            ? 'bg-blush-700 text-white'
+                                            ? 'bg-brand text-white'
                                             : isActive
-                                              ? 'bg-white text-blush-700'
+                                              ? 'bg-surface text-blush-700'
                                               : 'bg-line/80 text-ink-soft',
                                     )}
                                 >

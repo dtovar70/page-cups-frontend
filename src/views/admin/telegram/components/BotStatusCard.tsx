@@ -31,7 +31,7 @@ export function BotStatusCard({ bot, isRefreshing, onRefresh }: BotStatusCardPro
                                 className={cn(
                                     'size-2 rounded-full',
                                     bot.connected
-                                        ? 'bg-mint-400 ring-2 ring-white'
+                                        ? 'bg-mint-400 ring-2 ring-surface'
                                         : 'bg-ink-soft/60',
                                 )}
                             />

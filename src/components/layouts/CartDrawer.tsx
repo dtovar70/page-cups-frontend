@@ -13,6 +13,7 @@ import { productPath, ROUTES } from '@/constants/route.constant'
 import { useCartDrawer } from '@/store/uiStore'
 import { formatCurrency } from '@/utils/formatCurrency'
 import { CART_STOCK_BLOCKED_MESSAGE } from '@/utils/cartAvailability'
+import { dissolveCartRow } from '@/utils/dissolveCartRow'
 import { useCartAvailability } from '@/utils/hooks/useCartAvailability'
 
 export function CartDrawer() {
@@ -99,7 +100,7 @@ export function CartDrawer() {
                             const max = stock?.max ?? MAX_LINE_QUANTITY
                             return (
                                 <li key={item.lineId} className="flex gap-3 py-4">
-                                    <div className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-white p-1.5">
+                                    <div className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-surface p-1.5">
                                         <CartLineMedia item={item} size="sm" />
                                     </div>
 
@@ -149,7 +150,11 @@ export function CartDrawer() {
                                         variant="ghost"
                                         size="sm"
                                         aria-label={`Quitar ${item.name}${item.personalization ? ` (${item.personalization})` : ''} del carrito`}
-                                        onClick={() => removeItem(item.lineId)}
+                                        onClick={(event) =>
+                                            dissolveCartRow(event.currentTarget, () =>
+                                                removeItem(item.lineId),
+                                            )
+                                        }
                                         className="size-11 shrink-0 self-start px-0 text-ink-soft"
                                     >
                                         <Trash2 aria-hidden="true" className="size-4" />

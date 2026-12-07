@@ -61,7 +61,7 @@ export function MugPreviewDialog({
             onClick={(event) => {
                 if (event.target === event.currentTarget) onClose()
             }}
-            className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-lg overflow-hidden rounded-3xl bg-cream p-0 text-ink shadow-lift backdrop:bg-ink/60 backdrop:backdrop-blur-sm"
+            className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-lg overflow-hidden rounded-3xl bg-cream p-0 text-ink shadow-lift backdrop:bg-scrim/60 backdrop:backdrop-blur-sm"
         >
             {isOpen ? (
                 <div className="flex flex-col">
@@ -149,7 +149,7 @@ function SavedMug({
             layers={renderLayers}
             print={print}
             bodyColor={bodyColor}
-            className="rounded-3xl border border-line bg-white py-2"
+            className="rounded-3xl border border-line bg-surface py-2"
         />
     )
 }

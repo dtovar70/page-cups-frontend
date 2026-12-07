@@ -185,7 +185,7 @@ export function AdminContentView() {
                     <div
                         role="tablist"
                         aria-label="Secciones del contenido"
-                        className="hidden flex-wrap gap-1 rounded-3xl border border-line bg-white p-2 shadow-soft md:flex"
+                        className="hidden flex-wrap gap-1 rounded-3xl border border-line bg-surface p-2 shadow-soft md:flex"
                     >
                         {CONTENT_SECTIONS.map((section, index) => {
                             const isActive = section === active

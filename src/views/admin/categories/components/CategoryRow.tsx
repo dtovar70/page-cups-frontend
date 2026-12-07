@@ -109,7 +109,7 @@ export function CategoryRow({
                 onDropOnRow(category.slug)
             }}
             className={cn(
-                'rounded-3xl border-2 bg-white shadow-soft transition',
+                'rounded-3xl border-2 bg-surface shadow-soft transition',
                 isDropTarget ? 'border-blush-400 bg-blush-50' : 'border-line',
                 isDragged && 'opacity-50',
             )}

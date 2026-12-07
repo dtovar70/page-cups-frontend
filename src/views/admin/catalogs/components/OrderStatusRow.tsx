@@ -76,7 +76,7 @@ export function OrderStatusRow({ status, whatsappTemplate, groupLabel }: OrderSt
     const [hasOpened, setHasOpened] = useState(false)
 
     return (
-        <li className="rounded-3xl border-2 border-line bg-white shadow-soft">
+        <li className="rounded-3xl border-2 border-line bg-surface shadow-soft">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 p-3 sm:p-4">
                 <div className="flex min-w-0 flex-1 basis-60 flex-wrap items-center gap-x-3 gap-y-1">
                     <Badge tone={status.tone}>{status.label}</Badge>
@@ -226,7 +226,7 @@ function OrderStatusForm({ status, whatsappTemplate, groupLabel }: OrderStatusRo
                                 {previewLabel}
                             </Badge>
                         </div>
-                        <div className="rounded-2xl border-2 border-line bg-white p-4">
+                        <div className="rounded-2xl border-2 border-line bg-surface p-4">
                             <p className="text-xs text-ink-soft">En la página del pedido:</p>
                             <p className="mt-1 font-display text-lg break-words text-ink">
                                 {previewTitle || '—'}

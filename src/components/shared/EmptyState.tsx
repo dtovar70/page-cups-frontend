@@ -21,7 +21,7 @@ export function EmptyState({ title, description, icon, action, className }: Empt
             {icon ? (
                 <span
                     aria-hidden="true"
-                    className="flex size-14 items-center justify-center rounded-full bg-white text-blush-500 shadow-soft"
+                    className="flex size-14 items-center justify-center rounded-full bg-surface text-blush-500 shadow-soft"
                 >
                     {icon}
                 </span>

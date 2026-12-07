@@ -5,6 +5,7 @@ import { NavLink, useNavigate } from 'react-router'
 import { BrandLogo } from '@/components/layouts/BrandLogo'
 import { HeaderIconButton } from '@/components/layouts/HeaderIconButton'
 import { SearchField } from '@/components/layouts/SearchField'
+import { ThemeToggle } from '@/components/layouts/ThemeToggle'
 import { Tooltip } from '@/components/ui'
 import { appConfig } from '@/configs/app.config'
 import { CONTAINER } from '@/constants/layout.constant'
@@ -20,7 +21,7 @@ const navLinkVariants = cva(
         variants: {
             isActive: {
                 true: 'bg-blush-100 text-blush-700',
-                false: 'text-ink-soft hover:bg-white hover:text-ink',
+                false: 'text-ink-soft hover:bg-surface hover:text-ink',
             },
         },
         defaultVariants: { isActive: false },
@@ -57,6 +58,7 @@ export function Header() {
 
                 <div className="ml-auto flex items-center gap-2">
                     <SearchField className="hidden w-64 xl:block" />
+                    <ThemeToggle className="hidden sm:flex" />
 
                     {/* Phones reach it from the menu drawer, keeping the bar to two buttons. */}
                     <Tooltip label="Mis pedidos" className="hidden sm:inline-flex">
@@ -70,10 +72,11 @@ export function Header() {
                     <HeaderIconButton
                         onClick={cartDrawer.toggle}
                         label={`Abrir el carrito (${cartCount} artículos)`}
-                        icon={<ShoppingBag aria-hidden="true" className="size-5" />}
+                        data-cart-target=""
+                        icon={<ShoppingBag data-cart-icon="" aria-hidden="true" className="size-5" />}
                         badge={
                             cartCount > 0 ? (
-                                <span className="absolute -top-1.5 -right-1.5 flex min-w-5 items-center justify-center rounded-full bg-blush-700 px-1.5 text-[11px] font-bold text-white tabular-nums">
+                                <span className="absolute -top-1.5 -right-1.5 flex min-w-5 items-center justify-center rounded-full bg-brand px-1.5 text-[11px] font-bold text-white tabular-nums">
                                     {cartCount}
                                 </span>
                             ) : null

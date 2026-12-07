@@ -22,7 +22,7 @@ export function HeaderIconButton({
             type="button"
             aria-label={label}
             className={cn(
-                'group relative flex size-11 items-center justify-center rounded-full border-2 border-ink/10 bg-white text-ink transition-colors duration-200 hover:text-sky-700',
+                'group relative flex size-11 items-center justify-center rounded-full border-2 border-ink/10 bg-surface text-ink transition-colors duration-200 hover:text-sky-700',
                 className,
             )}
             {...rest}

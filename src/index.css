@@ -41,6 +41,15 @@
     --color-ink: #2e2438;
     --color-ink-soft: #6b5f78;
     --color-line: #f0e4ec;
+    --color-surface: #fff;
+    --color-photo: #fff;
+    --color-scrim: #2e2438;
+    --color-brand: #c1427b;
+    --color-brand-hover: #9c3a66;
+    --color-brand-pressed: #7a2e50;
+    --color-inverted: #2e2438;
+    --color-on-inverted: #fff9fb;
+    --color-on-pastel: #2e2438;
 
     --radius-xl2: 1.5rem;
     --radius-blob: 2.5rem;
@@ -138,6 +147,95 @@
         to {
             transform: translateX(-100%);
         }
+    }
+}
+
+:root {
+    color-scheme: light;
+    --category-tint: 18%;
+    --product-plate-from: #ffffff;
+    --product-plate-to: #f1f1f3;
+    --product-plate-edge: rgb(24 24 27 / 0.06);
+}
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --color-cream: #1b1520;
+    --color-surface: #271e2d;
+    --color-photo: #eae4ea;
+    --color-ink: #faf0f7;
+    --color-ink-soft: #cdbbd1;
+    --color-line: #49384e;
+    --color-scrim: #08050b;
+    --color-inverted: #3c2b45;
+    --color-on-inverted: #faf0f7;
+    --color-brand: #b83b74;
+    --color-brand-hover: #a23163;
+    --color-brand-pressed: #882651;
+
+    --color-blush-50: #2c1c2a;
+    --color-blush-100: #3b2337;
+    --color-blush-200: #52304a;
+    --color-blush-300: #80536e;
+    --color-blush-400: #f594be;
+    --color-blush-500: #f69cc2;
+    --color-blush-600: #ff9cc6;
+    --color-blush-700: #ffabd0;
+    --color-blush-800: #ffc4dd;
+    --color-blush-900: #ffe2ef;
+
+    --color-sky-50: #232234;
+    --color-sky-100: #2a2d47;
+    --color-sky-200: #353f5d;
+    --color-sky-300: #567198;
+    --color-sky-400: #8ac3ff;
+    --color-sky-500: #84bcff;
+    --color-sky-600: #92c8ff;
+    --color-sky-700: #a7d2ff;
+    --color-sky-800: #c2dfff;
+    --color-sky-900: #e0eeff;
+
+    --color-lilac-200: #453653;
+    --color-mint-200: #23433f;
+    --color-butter-200: #453622;
+    --category-tint: 25%;
+    --product-plate-from: #f7f7f8;
+    --product-plate-to: #e9e9ec;
+    --product-plate-edge: rgb(255 255 255 / 0.06);
+
+    --shadow-soft: 0 10px 30px -12px rgb(0 0 0 / 0.55);
+    --shadow-lift: 0 18px 40px -16px rgb(0 0 0 / 0.75);
+}
+
+@utility product-plate {
+    isolation: isolate;
+    background-color: var(--product-plate-to);
+    background-image: linear-gradient(160deg, var(--product-plate-from), var(--product-plate-to));
+    box-shadow: inset 0 0 0 1px var(--product-plate-edge);
+}
+
+html[data-theme-revealing] *,
+html[data-theme-revealing] *::before,
+html[data-theme-revealing] *::after {
+    transition-duration: 0s !important;
+}
+
+html[data-theme-revealing]::view-transition-old(root),
+html[data-theme-revealing]::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: none;
+}
+
+html[data-theme-revealing]::view-transition-new(root) {
+    animation: theme-reveal 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes theme-reveal {
+    from {
+        clip-path: circle(0 at var(--theme-reveal-x) var(--theme-reveal-y));
+    }
+    to {
+        clip-path: circle(var(--theme-reveal-radius) at var(--theme-reveal-x) var(--theme-reveal-y));
     }
 }
 

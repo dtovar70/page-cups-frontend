@@ -63,6 +63,7 @@ export function ProductIllustration({
 
     return (
         <svg
+            data-cart-image=""
             viewBox={ARTWORK_VIEW_BOX}
             role="img"
             aria-label={artworkLabel(category, printText)}

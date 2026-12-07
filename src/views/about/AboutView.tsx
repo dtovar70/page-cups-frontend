@@ -51,7 +51,7 @@ export function AboutView() {
                 </div>
 
                 <div className="relative mx-auto w-full max-w-sm">
-                    <div className="rounded-blob border border-line bg-white p-6 shadow-lift">
+                    <div className="rounded-blob border border-line bg-surface p-6 shadow-lift">
                         <ProductIllustration
                             category="tees"
                             color={PALETTE.blush300}

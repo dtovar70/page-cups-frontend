@@ -82,7 +82,7 @@ export function AdminCatalogsView() {
                 aria-label="Catálogos"
                 onKeyDown={onKeyDown}
                 // Phones: three equal cells (icon over a short name), so no tab hides off-screen.
-                className="mb-8 grid grid-cols-3 gap-1 rounded-3xl border-2 border-line bg-white p-1 sm:flex sm:w-max sm:max-w-full sm:rounded-full"
+                className="mb-8 grid grid-cols-3 gap-1 rounded-3xl border-2 border-line bg-surface p-1 sm:flex sm:w-max sm:max-w-full sm:rounded-full"
             >
                 {SECTIONS.map(({ id, label, shortLabel, icon: Icon }) => {
                     const isActive = id === active

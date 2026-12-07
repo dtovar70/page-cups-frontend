@@ -126,7 +126,7 @@ export function PrintAreaEditor({
     }
 
     return (
-        <div className="overflow-hidden rounded-2xl border border-line bg-white">
+        <div className="overflow-hidden rounded-2xl border border-line bg-surface">
             <div
                 ref={boxRef}
                 className="relative mx-auto select-none"
@@ -173,7 +173,7 @@ export function PrintAreaEditor({
                         height: `${area.height * 100}%`,
                     }}
                 >
-                    <span className="pointer-events-none absolute top-1 left-1/2 -translate-x-1/2 rounded-full bg-white/95 px-2 text-[10px] font-semibold whitespace-nowrap text-blush-700 shadow-soft">
+                    <span className="pointer-events-none absolute top-1 left-1/2 -translate-x-1/2 rounded-full bg-surface/95 px-2 text-[10px] font-semibold whitespace-nowrap text-blush-700 shadow-soft">
                         Área de impresión
                     </span>
                     {CORNERS.map(({ corner, className, label }) => (

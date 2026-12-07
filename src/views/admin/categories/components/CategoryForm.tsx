@@ -208,7 +208,7 @@ export function CategoryForm(props: CategoryFormProps) {
                                 shouldValidate: true,
                             })
                         }
-                        className="size-11 cursor-pointer rounded-full border-2 border-line bg-white p-1"
+                        className="size-11 cursor-pointer rounded-full border-2 border-line bg-surface p-1"
                     />
                 </label>
                 <div className="w-full max-w-48">

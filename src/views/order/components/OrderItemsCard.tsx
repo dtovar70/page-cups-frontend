@@ -31,7 +31,7 @@ export function OrderItemsCard({ order, token }: { order: PublicOrder; token: st
                                 thumbLabel="Ver diseño"
                             />
                         ) : (
-                            <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white">
+                            <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-surface">
                                 {item.imageUrl ? (
                                     <img
                                         src={cldUrl(item.imageUrl, 96)}

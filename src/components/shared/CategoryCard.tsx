@@ -18,7 +18,7 @@ export function CategoryCard({ category }: CategoryCardProps) {
             padding="none"
             className="group relative flex h-full flex-col overflow-hidden"
         >
-            <div className="flex items-center justify-center bg-white/70 px-6 py-8">
+            <div className="flex items-center justify-center bg-surface/70 px-6 py-8">
                 <ProductIllustration
                     category={category.slug}
                     color={category.colorHex}

@@ -49,18 +49,15 @@ export function ProductCard({ product }: ProductCardProps) {
         <Card
             padding="none"
             interactive
+            data-cart-scope=""
             onMouseEnter={prefetchDetail}
             onFocus={prefetchDetail}
             className="group relative flex h-full flex-col overflow-hidden"
         >
-            {/*
-              Fixed square frame. Photos (usually shot on white) get a white surface and are
-              contained below the badges, uncropped; drawings keep the category surface.
-            */}
             <div
                 className={cn(
                     'relative flex aspect-square items-center justify-center overflow-hidden p-3 sm:p-6',
-                    coverImage ? 'bg-white' : surface.className,
+                    coverImage ? 'bg-surface' : surface.className,
                 )}
                 style={coverImage ? undefined : surface.style}
             >
@@ -93,7 +90,7 @@ export function ProductCard({ product }: ProductCardProps) {
                     className={cn(
                         'transition-transform duration-300 motion-reduce:transform-none',
                         coverImage
-                            ? 'absolute inset-0 size-full max-w-none rounded-none object-contain px-3 pt-10 pb-3 group-hover:scale-105 sm:px-6 sm:pt-14 sm:pb-6'
+                            ? 'absolute inset-0 size-full rounded-none px-3 pt-10 pb-3 group-hover:scale-[1.04] sm:px-6 sm:pt-14 sm:pb-6'
                             : 'group-hover:-translate-y-1',
                     )}
                 />

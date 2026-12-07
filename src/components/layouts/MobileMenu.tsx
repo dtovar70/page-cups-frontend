@@ -3,6 +3,7 @@ import { NavLink } from 'react-router'
 
 import { ButtonLink, Drawer } from '@/components/ui'
 import { SearchField } from '@/components/layouts/SearchField'
+import { ThemeToggle } from '@/components/layouts/ThemeToggle'
 import { ROUTES } from '@/constants/route.constant'
 import { useMobileMenu } from '@/store/uiStore'
 import { useNavLinks } from '@/utils/hooks/useNavLinks'
@@ -34,7 +35,10 @@ export function MobileMenu() {
     return (
         <Drawer isOpen={isOpen} onClose={close} title="Menú" side="left">
             <div className="space-y-6">
-                <SearchField onNavigate={close} />
+                <div className="flex items-center gap-2">
+                    <SearchField className="min-w-0 flex-1" onNavigate={close} />
+                    <ThemeToggle className="shrink-0 sm:hidden" />
+                </div>
 
                 <nav aria-label="Navegación móvil">
                     <ul className="space-y-1">

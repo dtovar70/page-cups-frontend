@@ -24,7 +24,7 @@ export function Marquee({ items, className }: MarqueeProps) {
     return (
         <div
             className={cn(
-                'flex overflow-hidden bg-ink py-2 text-xs font-semibold text-cream',
+                'flex overflow-hidden bg-inverted py-2 text-xs font-semibold text-on-inverted',
                 className,
             )}
         >

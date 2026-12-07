@@ -134,7 +134,7 @@ export function LinkChatPanel({ connected, botUsername }: LinkChatPanelProps) {
                             Abre <strong className="font-semibold">@{bot}</strong> en Telegram y
                             envía{' '}
                             <span className="inline-flex items-center gap-1 align-middle">
-                                <code className="rounded-lg bg-white px-2 py-0.5 font-mono text-sm font-semibold break-all text-ink">
+                                <code className="rounded-lg bg-surface px-2 py-0.5 font-mono text-sm font-semibold break-all text-ink">
                                     {command}
                                 </code>
                                 <CopyButton

@@ -17,7 +17,7 @@ export function Accordion({ items, className }: AccordionProps) {
     return (
         <div
             className={cn(
-                'divide-y divide-line overflow-hidden rounded-3xl border border-line bg-white',
+                'divide-y divide-line overflow-hidden rounded-3xl border border-line bg-surface',
                 className,
             )}
         >

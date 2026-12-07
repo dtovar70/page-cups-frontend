@@ -110,7 +110,7 @@ export function WhatsAppTemplateField({
                                 type="button"
                                 onClick={() => insert(placeholder.name)}
                                 aria-label={`Insertar {${placeholder.name}}: ${placeholder.description}`}
-                                className="rounded-full border-2 border-line bg-white px-2.5 py-1 font-mono text-xs text-ink transition hover:border-blush-300 hover:bg-blush-50 focus-visible:ring-2 focus-visible:ring-blush-400 focus-visible:ring-offset-2"
+                                className="rounded-full border-2 border-line bg-surface px-2.5 py-1 font-mono text-xs text-ink transition hover:border-blush-300 hover:bg-blush-50 focus-visible:ring-2 focus-visible:ring-blush-400 focus-visible:ring-offset-2"
                             >
                                 {`{${placeholder.name}}`}
                             </button>

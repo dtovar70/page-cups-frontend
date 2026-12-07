@@ -78,7 +78,7 @@ export function ProofDropzone({ file, onChange, error, disabled = false }: Proof
             </span>
 
             {file && preview ? (
-                <div className="flex items-center gap-3 rounded-2xl border-2 border-line bg-white p-3">
+                <div className="flex items-center gap-3 rounded-2xl border-2 border-line bg-surface p-3">
                     <ProofViewer src={preview} title="Tu captura del pago" />
                     <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-semibold text-ink">{file.name}</p>
@@ -111,7 +111,7 @@ export function ProofDropzone({ file, onChange, error, disabled = false }: Proof
                         'flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-dashed px-4 py-6 text-center transition',
                         isOver
                             ? 'border-blush-400 bg-blush-50'
-                            : 'border-line bg-white hover:border-blush-200',
+                            : 'border-line bg-surface hover:border-blush-200',
                         message && 'border-blush-500',
                         (disabled || isPreparing) && 'cursor-not-allowed opacity-60',
                     )}

@@ -37,7 +37,7 @@ export function OrderSummary({
                     return (
                         <li key={item.lineId} className="space-y-1.5">
                             <div className="flex items-center gap-3">
-                                <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white p-1.5">
+                                <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-surface p-1.5">
                                     <CartLineMedia item={item} size="sm" />
                                 </div>
                                 <div className="min-w-0 flex-1">

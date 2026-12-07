@@ -29,7 +29,7 @@ const headerCellClass =
     'px-4 py-3 text-left text-xs font-bold tracking-wide text-ink-soft uppercase'
 const cellClass = 'px-4 py-3 align-middle'
 /** Pinned right, like the products table, with its own background for what slides under. */
-const actionsCellClass = 'sticky right-0 bg-white px-3 transition group-hover:bg-cream'
+const actionsCellClass = 'sticky right-0 bg-surface px-3 transition group-hover:bg-cream'
 
 function initialOf(name: string): string {
     return name.trim().charAt(0).toUpperCase() || '?'

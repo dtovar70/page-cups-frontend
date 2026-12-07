@@ -27,7 +27,7 @@ export function Switch({ checked, onChange, label, disabled = false, className }
             <span
                 aria-hidden="true"
                 className={cn(
-                    'inline-block size-5 rounded-full bg-white shadow-soft transition-transform duration-200 motion-reduce:transition-none',
+                    'inline-block size-5 rounded-full bg-surface shadow-soft transition-transform duration-200 motion-reduce:transition-none',
                     checked ? 'translate-x-5.5' : 'translate-x-0.5',
                 )}
             />

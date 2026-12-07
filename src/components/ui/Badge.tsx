@@ -13,7 +13,7 @@ const badgeVariants = cva(
                 mint: 'bg-mint-200 text-ink',
                 butter: 'bg-butter-200 text-ink',
                 lilac: 'bg-lilac-200 text-ink',
-                solid: 'bg-blush-700 text-white',
+                solid: 'bg-brand text-white',
                 neutral: 'bg-line text-ink-soft',
             },
             size: {
