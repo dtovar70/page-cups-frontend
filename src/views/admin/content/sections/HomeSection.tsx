@@ -7,7 +7,7 @@ import { ContentService } from '@/services/ContentService'
 import { getErrorMessage } from '@/services/errors'
 import { categoryCountPhrase } from '@/utils/content'
 import { FieldGroup, FieldRow } from '@/views/admin/content/components/FieldGroup'
-import { HeroImageField } from '@/views/admin/content/components/HeroImageField'
+import { ImageUploadField } from '@/views/admin/components/ImageUploadField'
 import { SectionFormLayout } from '@/views/admin/content/components/SectionFormLayout'
 import { SortableList } from '@/views/admin/content/components/SortableList'
 import { TitleField } from '@/views/admin/content/components/TitleField'
@@ -136,13 +136,15 @@ export function HomeSection(props: SectionFormProps<'home'>) {
                     </div>
                     <div className="grid items-start gap-3 @xl:grid-cols-3">
                         {HERO_IMAGE_SLOTS.map((slot) => {
+                            const image = heroImages[slot]
                             const fieldError = errors.heroImages?.[slot]
                             const currentUpload = upload.variables?.slot === slot
                             return (
-                                <HeroImageField
+                                <ImageUploadField
                                     key={slot}
                                     label={IMAGE_LABELS[slot]}
-                                    value={heroImages[slot]}
+                                    previewUrl={image?.url ?? null}
+                                    previewAlt={image?.alt}
                                     disabled={imagesDisabled}
                                     isUploading={currentUpload && upload.isPending}
                                     error={
@@ -150,13 +152,30 @@ export function HomeSection(props: SectionFormProps<'home'>) {
                                             ? getErrorMessage(upload.error)
                                             : (fieldError?.url?.message ?? fieldError?.message)
                                     }
-                                    altError={fieldError?.alt?.message}
-                                    onChange={(value) => {
+                                    onRemove={() => {
                                         if (currentUpload && upload.isError) upload.reset()
-                                        updateImage(slot, value)
+                                        updateImage(slot, null)
                                     }}
-                                    onUpload={(file) => upload.mutate({ slot, file })}
-                                />
+                                    onSelect={(file) => upload.mutate({ slot, file })}
+                                >
+                                    {image ? (
+                                        <Input
+                                            label="Texto alternativo"
+                                            optional
+                                            value={image.alt}
+                                            disabled={imagesDisabled}
+                                            maxLength={CONTENT_LIMITS.imageAlt}
+                                            error={fieldError?.alt?.message}
+                                            onChange={(event) => {
+                                                if (currentUpload && upload.isError) upload.reset()
+                                                updateImage(slot, {
+                                                    ...image,
+                                                    alt: event.target.value,
+                                                })
+                                            }}
+                                        />
+                                    ) : null}
+                                </ImageUploadField>
                             )
                         })}
                     </div>

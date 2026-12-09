@@ -138,10 +138,11 @@ export interface CategoryCreateInput {
     description: string
     colorHex: string
     sortOrder?: number
+    image?: File
 }
 
 /** Body of `PATCH /admin/categories/:slug`; the slug itself cannot change. */
-export type CategoryInput = Partial<Omit<CategoryCreateInput, 'slug'>>
+export type CategoryInput = Partial<Omit<CategoryCreateInput, 'slug'>> & { removeImage?: boolean }
 
 /** One section of the site content as the admin sees it (`GET /admin/content`). */
 export interface AdminContentSection<K extends ContentSection = ContentSection> {

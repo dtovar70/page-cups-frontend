@@ -1,36 +1,38 @@
-import { useId, useRef, useState } from 'react'
+import { useId, useRef, useState, type ReactNode } from 'react'
 import { ImagePlus, Trash2 } from 'lucide-react'
 
-import type { HeroImage } from '@/@types/content'
-import { Alert, Button, Input } from '@/components/ui'
+import { Alert, Button } from '@/components/ui'
 import { cldUrl } from '@/utils/cloudinary'
 import { cn } from '@/utils/cn'
-import { CONTENT_LIMITS } from '@/views/admin/content/schema/content.schema'
 
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024
 
-interface HeroImageFieldProps {
+interface ImageUploadFieldProps {
     label: string
-    value: HeroImage | null
-    onChange: (value: HeroImage | null) => void
-    onUpload: (file: File) => void
-    disabled: boolean
-    isUploading: boolean
+    previewUrl: string | null
+    previewAlt?: string
+    onSelect: (file: File) => void
+    onRemove: () => void
+    children?: ReactNode
+    hint?: string
+    disabled?: boolean
+    isUploading?: boolean
     error?: string
-    altError?: string
 }
 
-export function HeroImageField({
+export function ImageUploadField({
     label,
-    value,
-    onChange,
-    onUpload,
-    disabled,
-    isUploading,
+    previewUrl,
+    previewAlt,
+    onSelect,
+    onRemove,
+    children,
+    hint,
+    disabled = false,
+    isUploading = false,
     error,
-    altError,
-}: HeroImageFieldProps) {
+}: ImageUploadFieldProps) {
     const input = useRef<HTMLInputElement>(null)
     const headingId = useId()
     const [fileError, setFileError] = useState<string | null>(null)
@@ -48,7 +50,7 @@ export function HeroImageField({
             return
         }
         setFileError(null)
-        onUpload(file)
+        onSelect(file)
     }
 
     return (
@@ -80,6 +82,7 @@ export function HeroImageField({
             <p id={headingId} className="text-sm font-semibold text-ink">
                 {label}
             </p>
+            {hint ? <p className="text-sm text-ink-soft">{hint}</p> : null}
             <input
                 ref={input}
                 type="file"
@@ -91,22 +94,14 @@ export function HeroImageField({
                     event.target.value = ''
                 }}
             />
-            {value ? (
+            {previewUrl ? (
                 <>
                     <img
-                        src={cldUrl(value.url, 480)}
-                        alt={value.alt || `Vista previa de ${label.toLowerCase()}`}
+                        src={cldUrl(previewUrl, 480)}
+                        alt={previewAlt || `Vista previa de ${label.toLowerCase()}`}
                         className="aspect-[6/5] w-full rounded-xl bg-surface object-contain"
                     />
-                    <Input
-                        label="Texto alternativo"
-                        optional
-                        value={value.alt}
-                        disabled={disabled}
-                        maxLength={CONTENT_LIMITS.imageAlt}
-                        error={altError}
-                        onChange={(event) => onChange({ ...value, alt: event.target.value })}
-                    />
+                    {children}
                 </>
             ) : (
                 <p className="text-sm text-ink-soft">Se muestra la ilustración original.</p>
@@ -120,16 +115,16 @@ export function HeroImageField({
                     onClick={() => input.current?.click()}
                     leadingIcon={<ImagePlus aria-hidden="true" className="size-4" />}
                 >
-                    {isUploading ? 'Subiendo…' : value ? 'Reemplazar' : 'Subir imagen'}
+                    {isUploading ? 'Subiendo…' : previewUrl ? 'Reemplazar' : 'Subir imagen'}
                 </Button>
-                {value ? (
+                {previewUrl ? (
                     <Button
                         variant="ghost"
                         size="sm"
                         disabled={disabled}
                         onClick={() => {
                             setFileError(null)
-                            onChange(null)
+                            onRemove()
                         }}
                         leadingIcon={<Trash2 aria-hidden="true" className="size-4" />}
                     >

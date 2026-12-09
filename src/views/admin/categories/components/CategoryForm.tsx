@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Plus, Save } from 'lucide-react'
 import { useForm, useWatch, type UseFormSetError } from 'react-hook-form'
@@ -17,6 +17,7 @@ import {
     type CategoryFormValues,
 } from '@/views/admin/categories/schema/category.schema'
 import { CategoryDesignTemplate } from '@/views/admin/categories/components/CategoryDesignTemplate'
+import { ImageUploadField } from '@/views/admin/components/ImageUploadField'
 import { useCreateCategory, useUpdateCategory } from '@/views/admin/hooks/useAdminCategories'
 
 function toFormValues(category: AdminCategory): CategoryFormValues {
@@ -80,6 +81,8 @@ export type CategoryFormProps =
           onCancel: () => void
       }
 
+type ImageEdit = { kind: 'keep' | 'remove' } | { kind: 'replace'; file: File; previewUrl: string }
+
 export function CategoryForm(props: CategoryFormProps) {
     const category = props.mode === 'edit' ? props.category : undefined
     const createCategory = useCreateCategory()
@@ -88,6 +91,17 @@ export function CategoryForm(props: CategoryFormProps) {
     const [isSaved, setIsSaved] = useState(false)
     /** Once the slug is typed by hand, the name stops rewriting it. */
     const [isSlugCustom, setIsSlugCustom] = useState(false)
+    const [imageEdit, setImageEdit] = useState<ImageEdit>({ kind: 'keep' })
+    const selectedImage = imageEdit.kind === 'replace' ? imageEdit : null
+    const previewUrl =
+        selectedImage?.previewUrl ??
+        (imageEdit.kind === 'keep' ? (category?.imageUrl ?? null) : null)
+
+    useEffect(() => {
+        return () => {
+            if (selectedImage) URL.revokeObjectURL(selectedImage.previewUrl)
+        }
+    }, [selectedImage])
 
     const {
         control,
@@ -106,16 +120,28 @@ export function CategoryForm(props: CategoryFormProps) {
     const submit = handleSubmit((values) => {
         setIsSaved(false)
         const onError = (error: unknown) => applyServerErrors(error, values, setError)
+        const image = selectedImage ? { image: selectedImage.file } : {}
 
         if (props.mode === 'create') {
-            createCategory.mutate(toInput(values), { onSuccess: props.onCreated, onError })
+            createCategory.mutate(
+                { ...toInput(values), ...image },
+                { onSuccess: props.onCreated, onError },
+            )
             return
         }
         updateCategory.mutate(
-            { slug: props.category.slug, input: toUpdateInput(values) },
+            {
+                slug: props.category.slug,
+                input: {
+                    ...toUpdateInput(values),
+                    ...image,
+                    ...(imageEdit.kind === 'remove' ? { removeImage: true } : {}),
+                },
+            },
             {
                 onSuccess: (updated) => {
                     reset(toFormValues(updated))
+                    setImageEdit({ kind: 'keep' })
                     setIsSaved(true)
                 },
                 onError,
@@ -221,6 +247,30 @@ export function CategoryForm(props: CategoryFormProps) {
                 </div>
             </div>
 
+            <div className="max-w-sm">
+                <ImageUploadField
+                    label="Imagen de portada de la categoría"
+                    hint="Se muestra en Inicio. Elige o arrastra una foto JPG, PNG o WEBP de hasta 5 MB y guarda los cambios."
+                    previewUrl={previewUrl}
+                    disabled={mutation.isPending}
+                    isUploading={selectedImage !== null && mutation.isPending}
+                    onSelect={(file) => {
+                        mutation.reset()
+                        setIsSaved(false)
+                        setImageEdit({
+                            kind: 'replace',
+                            file,
+                            previewUrl: URL.createObjectURL(file),
+                        })
+                    }}
+                    onRemove={() => {
+                        mutation.reset()
+                        setIsSaved(false)
+                        setImageEdit({ kind: category?.imageUrl ? 'remove' : 'keep' })
+                    }}
+                />
+            </div>
+
             {mutation.isError ? <Alert>{getErrorMessage(mutation.error)}</Alert> : null}
             {isSaved ? (
                 <Alert
@@ -244,7 +294,10 @@ export function CategoryForm(props: CategoryFormProps) {
                 ) : null}
                 <Button
                     type="submit"
-                    disabled={(props.mode === 'edit' && !isDirty) || mutation.isPending}
+                    disabled={
+                        (props.mode === 'edit' && !isDirty && imageEdit.kind === 'keep') ||
+                        mutation.isPending
+                    }
                     isLoading={mutation.isPending}
                     leadingIcon={
                         props.mode === 'create' ? (

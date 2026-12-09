@@ -77,6 +77,8 @@ export interface Category {
     tagline: string
     description: string
     colorHex: string
+    /** Optional for compatibility with older category responses. */
+    imageUrl?: string | null
     productCount: number
     /** Personalizable products of this category offer "Diseñar con mi imagen". */
     designEnabled: boolean

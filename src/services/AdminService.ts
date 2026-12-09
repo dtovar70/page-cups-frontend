@@ -28,6 +28,18 @@ function productPath(id: string, suffix = ''): string {
     return `${PRODUCTS}/${encodeURIComponent(id)}${suffix}`
 }
 
+function categoryBody(input: CategoryCreateInput | CategoryInput) {
+    const { image, ...fields } = input
+    if (!image) return fields
+
+    const form = new FormData()
+    for (const [field, value] of Object.entries(fields)) {
+        if (value !== undefined) form.append(field, String(value))
+    }
+    form.append('image', image)
+    return form
+}
+
 /** Back-office endpoints. Every call needs the admin session cookie. */
 export const AdminService = {
     getProducts: (params: AdminProductQueryParams = {}) =>
@@ -60,9 +72,9 @@ export const AdminService = {
 
     getCategories: () => apiClient.get<AdminCategory[]>(CATEGORIES),
     createCategory: (input: CategoryCreateInput) =>
-        apiClient.post<AdminCategory>(CATEGORIES, input),
+        apiClient.post<AdminCategory>(CATEGORIES, categoryBody(input)),
     updateCategory: (slug: CategorySlug, input: CategoryInput) =>
-        apiClient.patch<AdminCategory>(categoryPath(slug), input),
+        apiClient.patch<AdminCategory>(categoryPath(slug), categoryBody(input)),
     /** `slugs` must list every category exactly once; returns the list in its new order. */
     reorderCategories: (slugs: CategorySlug[]) =>
         apiClient.patch<AdminCategory[]>(`${CATEGORIES}/order`, { slugs }),
