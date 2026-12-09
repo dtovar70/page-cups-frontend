@@ -14,6 +14,12 @@ export const ContentService = {
     getContent: (signal?: AbortSignal) => apiClient.get<SiteContent>('/content', { signal }),
 
     getAdminContent: () => apiClient.get<AdminContent>(ADMIN_CONTENT),
+    /** Uploads the file for preview. Its URL is published when the home section is saved. */
+    uploadHeroImage: (file: File) => {
+        const form = new FormData()
+        form.append('file', file)
+        return apiClient.post<{ url: string }>(`${ADMIN_CONTENT}/hero-image`, form)
+    },
     /** Replaces the whole section; returns it as saved. */
     updateSection: <K extends ContentSection>(section: K, value: SiteContent[K]) =>
         apiClient.put<AdminContentSection<K>>(sectionPath(section), value),

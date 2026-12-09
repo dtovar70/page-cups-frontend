@@ -7,6 +7,7 @@ import {
     type ContentSection,
     type SiteContent,
 } from '@/@types/content'
+import { DEFAULT_SITE_CONTENT } from '@/configs/content.defaults'
 import { findUnknownPlaceholder, hasBrokenHighlights } from '@/utils/content'
 import { idNumberSchema, mobilePhoneSchema, VE_PHONE_PATTERN } from '@/utils/veFormats'
 
@@ -44,6 +45,8 @@ export const CONTENT_LIMITS = {
     testimonialQuote: 400,
     testimonialName: 60,
     testimonialProduct: 80,
+    imageUrl: 2048,
+    imageAlt: 160,
 } as const
 
 export const CONTENT_LIST_SIZES = {
@@ -205,6 +208,15 @@ export type AnnouncementsFormValues = z.infer<typeof announcementsSchema>
 
 const title = () => text(L.title, { highlights: true })
 
+const heroImage = z
+    .object({
+        url: z
+            .url({ protocol: /^https?$/, error: 'Sube una imagen de portada válida' })
+            .max(L.imageUrl),
+        alt: text(L.imageAlt, { optional: true }),
+    })
+    .nullable()
+
 export const homeSchema = z.object({
     heroBadge: text(L.label),
     heroTitle: title(),
@@ -215,6 +227,7 @@ export const homeSchema = z.object({
         one: 'una ventaja',
         the: 'la ventaja',
     }),
+    heroImages: z.object({ main: heroImage, bottomLeft: heroImage, topRight: heroImage }),
     categoriesEyebrow: text(L.label),
     categoriesTitle: title(),
     categoriesDescription: text(L.text, { placeholders: ['categorias'] }),
@@ -382,7 +395,11 @@ const announcementsForm: SectionFormConfig<'announcements', AnnouncementsFormVal
 const homeForm: SectionFormConfig<'home', HomeFormValues> = {
     section: 'home',
     schema: homeSchema,
-    toForm: (value) => ({ ...value, heroFeatures: toItems(value.heroFeatures) }),
+    toForm: (value) => ({
+        ...value,
+        heroFeatures: toItems(value.heroFeatures),
+        heroImages: { ...DEFAULT_SITE_CONTENT.home.heroImages, ...value.heroImages },
+    }),
     toValue: (form) => ({ ...form, heroFeatures: fromItems(form.heroFeatures) }),
 }
 

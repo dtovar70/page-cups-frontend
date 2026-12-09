@@ -115,7 +115,7 @@ export function useSectionForm<K extends ContentSection, F extends FieldValues>(
                 loadSaved(next)
                 setIsRestoreOpen(false)
                 setServerError(null)
-                setNotice(`Restauramos los textos originales de «${label}».`)
+                setNotice(`Restauramos el contenido original de «${label}».`)
             },
         })
     }

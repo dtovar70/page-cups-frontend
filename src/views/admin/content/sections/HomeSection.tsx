@@ -1,8 +1,13 @@
+import { useMutation } from '@tanstack/react-query'
 import { useFieldArray, useWatch } from 'react-hook-form'
 
+import { HERO_IMAGE_SLOTS, type HeroImage, type HeroImageSlot } from '@/@types/content'
 import { Input, Textarea } from '@/components/ui'
+import { ContentService } from '@/services/ContentService'
+import { getErrorMessage } from '@/services/errors'
 import { categoryCountPhrase } from '@/utils/content'
 import { FieldGroup, FieldRow } from '@/views/admin/content/components/FieldGroup'
+import { HeroImageField } from '@/views/admin/content/components/HeroImageField'
 import { SectionFormLayout } from '@/views/admin/content/components/SectionFormLayout'
 import { SortableList } from '@/views/admin/content/components/SortableList'
 import { TitleField } from '@/views/admin/content/components/TitleField'
@@ -14,16 +19,37 @@ import {
 } from '@/views/admin/content/schema/content.schema'
 import { useCategories } from '@/views/catalog/hooks/useCategories'
 
+const IMAGE_LABELS: Record<HeroImageSlot, string> = {
+    main: 'Imagen central',
+    bottomLeft: 'Esquina inferior izquierda',
+    topRight: 'Esquina superior derecha',
+}
+
 export function HomeSection(props: SectionFormProps<'home'>) {
     const state = useSectionForm(SECTION_FORMS.home, props)
     const {
         control,
         register,
+        getValues,
+        setValue,
         formState: { errors },
     } = state.form
     const features = useFieldArray({ control, name: 'heroFeatures' })
     const steps = useFieldArray({ control, name: 'steps' })
     const testimonials = useFieldArray({ control, name: 'testimonials' })
+    const heroImages = useWatch({ control, name: 'heroImages' })
+    const updateImage = (slot: HeroImageSlot, value: HeroImage | null) => {
+        setValue(`heroImages.${slot}`, value, { shouldDirty: true, shouldValidate: true })
+    }
+    const upload = useMutation({
+        mutationFn: ({ file }: { slot: HeroImageSlot; file: File }) =>
+            ContentService.uploadHeroImage(file),
+        onSuccess: ({ url }, { slot }) => {
+            updateImage(slot, { url, alt: getValues(`heroImages.${slot}`)?.alt ?? '' })
+        },
+    })
+    const imagesDisabled =
+        state.isSaving || state.restore.isOpen || state.restore.isPending || upload.isPending
     const [heroTitle, categoriesTitle, featuredTitle, stepsTitle, testimonialsTitle, ctaTitle] =
         useWatch({
             control,
@@ -40,7 +66,7 @@ export function HomeSection(props: SectionFormProps<'home'>) {
     const categoriesPhrase = categoryCountPhrase(categories?.length)
 
     return (
-        <SectionFormLayout state={state}>
+        <SectionFormLayout state={state} isUploading={upload.isPending}>
             <FieldGroup title="Portada" description="Lo primero que se ve al entrar a la tienda.">
                 <Input
                     label="Etiqueta"
@@ -99,6 +125,41 @@ export function HomeSection(props: SectionFormProps<'home'>) {
                             />
                         )}
                     />
+                </div>
+                <div className="space-y-3">
+                    <div className="space-y-1">
+                        <h4 className="text-sm font-semibold text-ink">Imágenes de portada</h4>
+                        <p className="text-sm text-ink-soft">
+                            Selecciona o arrastra una foto JPG, PNG o WEBP de hasta 5 MB en cada
+                            posición que quieras cambiar. Guarda los cambios para publicarlas.
+                        </p>
+                    </div>
+                    <div className="grid items-start gap-3 @xl:grid-cols-3">
+                        {HERO_IMAGE_SLOTS.map((slot) => {
+                            const fieldError = errors.heroImages?.[slot]
+                            const currentUpload = upload.variables?.slot === slot
+                            return (
+                                <HeroImageField
+                                    key={slot}
+                                    label={IMAGE_LABELS[slot]}
+                                    value={heroImages[slot]}
+                                    disabled={imagesDisabled}
+                                    isUploading={currentUpload && upload.isPending}
+                                    error={
+                                        currentUpload && upload.isError
+                                            ? getErrorMessage(upload.error)
+                                            : (fieldError?.url?.message ?? fieldError?.message)
+                                    }
+                                    altError={fieldError?.alt?.message}
+                                    onChange={(value) => {
+                                        if (currentUpload && upload.isError) upload.reset()
+                                        updateImage(slot, value)
+                                    }}
+                                    onUpload={(file) => upload.mutate({ slot, file })}
+                                />
+                            )
+                        })}
+                    </div>
                 </div>
             </FieldGroup>
 

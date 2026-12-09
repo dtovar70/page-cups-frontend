@@ -2,7 +2,7 @@ import { Check, Sparkles } from 'lucide-react'
 import { motion } from 'motion/react'
 
 import { HighlightedText } from '@/components/shared/HighlightedText'
-import { ProductIllustration } from '@/components/shared/ProductIllustration'
+import { ProductMedia } from '@/components/shared/ProductMedia'
 import { ButtonLink, Sticker } from '@/components/ui'
 import { CONTAINER } from '@/constants/layout.constant'
 import { ROUTES } from '@/constants/route.constant'
@@ -13,6 +13,7 @@ import { useSiteContent } from '@/utils/hooks/useSiteContent'
 
 export function Hero() {
     const { home } = useSiteContent()
+    const { main, bottomLeft, topRight } = home.heroImages
     const prefersReducedMotion = usePrefersReducedMotion()
     const entrance = prefersReducedMotion ? false : { opacity: 0, y: 24 }
 
@@ -77,30 +78,58 @@ export function Hero() {
                     transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
                     className="relative mx-auto w-full max-w-md lg:max-w-lg"
                 >
-                    <div className="rounded-blob border border-line bg-surface/70 p-6 shadow-lift backdrop-blur-sm">
-                        <ProductIllustration
+                    <div
+                        className={cn(
+                            'rounded-blob border border-line bg-surface/70 shadow-lift backdrop-blur-sm',
+                            !main && 'p-6',
+                        )}
+                    >
+                        <ProductMedia
                             category="mugs"
                             color={PALETTE.blush300}
                             printText="Café primero"
                             size="lg"
+                            image={main ?? undefined}
+                            loading="eager"
+                            fetchPriority="high"
+                            sizes="(min-width: 1024px) 32rem, (min-width: 640px) 28rem, 100vw"
+                            className={main ? 'aspect-[6/5] rounded-[inherit]' : undefined}
                         />
                     </div>
 
-                    <div className="absolute -bottom-8 -left-4 w-36 rounded-3xl border border-line bg-surface p-3 shadow-soft sm:w-44">
-                        <ProductIllustration
+                    <div
+                        className={cn(
+                            'absolute -bottom-8 -left-4 w-36 rounded-3xl border border-line bg-surface shadow-soft sm:w-44',
+                            !bottomLeft && 'p-3',
+                        )}
+                    >
+                        <ProductMedia
                             category="tees"
                             color={PALETTE.sky300}
                             printText="Modo finde"
-                            size="lg"
+                            size={bottomLeft ? 'md' : 'lg'}
+                            image={bottomLeft ?? undefined}
+                            loading="eager"
+                            sizes="(min-width: 640px) 11rem, 9rem"
+                            className={bottomLeft ? 'aspect-[6/5] rounded-[inherit]' : undefined}
                         />
                     </div>
 
-                    <div className="absolute -top-6 -right-2 w-28 rounded-3xl border border-line bg-surface p-3 shadow-soft sm:w-32">
-                        <ProductIllustration
+                    <div
+                        className={cn(
+                            'absolute -top-6 -right-2 w-28 rounded-3xl border border-line bg-surface shadow-soft sm:w-32',
+                            !topRight && 'p-3',
+                        )}
+                    >
+                        <ProductMedia
                             category="keychains"
                             color={PALETTE.lilac400}
                             printText="Mi gente"
-                            size="lg"
+                            size={topRight ? 'md' : 'lg'}
+                            image={topRight ?? undefined}
+                            loading="eager"
+                            sizes="(min-width: 640px) 8rem, 7rem"
+                            className={topRight ? 'aspect-[6/5] rounded-[inherit]' : undefined}
                         />
                     </div>
 

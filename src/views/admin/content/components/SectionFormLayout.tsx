@@ -23,6 +23,7 @@ function lastEdit(saved: SectionFormState<FieldValues>['saved']): string {
 export interface SectionFormLayoutProps<F extends FieldValues> {
     state: SectionFormState<F>
     children: ReactNode
+    isUploading?: boolean
 }
 
 /**
@@ -32,8 +33,10 @@ export interface SectionFormLayoutProps<F extends FieldValues> {
 export function SectionFormLayout<F extends FieldValues>({
     state,
     children,
+    isUploading = false,
 }: SectionFormLayoutProps<F>) {
     const { label, description } = SECTION_META[state.section]
+    const originals = state.section === 'home' ? 'contenido original' : 'textos originales'
     const { isDirty } = state.form.formState
     const hasErrors = Object.keys(state.form.formState.errors).length > 0
 
@@ -41,7 +44,7 @@ export function SectionFormLayout<F extends FieldValues>({
         <form
             onSubmit={(event) => {
                 event.preventDefault()
-                state.submit()
+                if (!isUploading) state.submit()
             }}
             noValidate
             className="space-y-6"
@@ -64,10 +67,11 @@ export function SectionFormLayout<F extends FieldValues>({
                         variant="secondary"
                         size="sm"
                         onClick={state.restore.open}
+                        disabled={isUploading}
                         leadingIcon={<RotateCcw aria-hidden="true" className="size-4" />}
                         className="shrink-0 self-start"
                     >
-                        Restaurar textos originales
+                        Restaurar {originals}
                     </Button>
                 ) : null}
             </div>
@@ -101,14 +105,18 @@ export function SectionFormLayout<F extends FieldValues>({
                     ) : null}
                     <div className="flex items-center justify-between gap-3">
                         <p className="hidden text-sm text-ink-soft sm:block" aria-live="polite">
-                            {isDirty ? 'Tienes cambios sin guardar.' : 'Todo guardado.'}
+                            {isUploading
+                                ? 'Subiendo imagen…'
+                                : isDirty
+                                  ? 'Tienes cambios sin guardar.'
+                                  : 'Todo guardado.'}
                         </p>
                         <div className="grid flex-1 grid-cols-2 gap-2 sm:flex sm:flex-none">
                             <Button
                                 variant="secondary"
                                 size="sm"
                                 onClick={state.discard}
-                                disabled={!isDirty || state.isSaving}
+                                disabled={!isDirty || state.isSaving || isUploading}
                                 leadingIcon={<Undo2 aria-hidden="true" className="size-4" />}
                             >
                                 Descartar
@@ -116,7 +124,7 @@ export function SectionFormLayout<F extends FieldValues>({
                             <Button
                                 type="submit"
                                 size="sm"
-                                disabled={!isDirty || state.isSaving}
+                                disabled={!isDirty || state.isSaving || isUploading}
                                 isLoading={state.isSaving}
                                 leadingIcon={<Save aria-hidden="true" className="size-4" />}
                             >
@@ -129,9 +137,13 @@ export function SectionFormLayout<F extends FieldValues>({
 
             <ConfirmDialog
                 isOpen={state.restore.isOpen}
-                title={`¿Restaurar los textos originales de «${label}»?`}
-                description="Se borran los cambios guardados de esta sección y la tienda vuelve a mostrar los textos con los que se lanzó. Las demás secciones no cambian. No se puede deshacer."
-                confirmLabel="Restaurar textos"
+                title={`¿Restaurar el contenido original de «${label}»?`}
+                description={
+                    state.section === 'home'
+                        ? 'Se borran los cambios guardados de Inicio y se restauran los textos y las ilustraciones originales. No se puede deshacer.'
+                        : 'Se borran los cambios guardados de esta sección y la tienda vuelve a mostrar los textos con los que se lanzó. Las demás secciones no cambian. No se puede deshacer.'
+                }
+                confirmLabel="Restaurar"
                 isLoading={state.restore.isPending}
                 error={state.restore.error}
                 onConfirm={state.restore.confirm}

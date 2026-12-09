@@ -91,6 +91,17 @@ export interface HomeTestimonial {
     product: string
 }
 
+export const HERO_IMAGE_SLOTS = ['main', 'bottomLeft', 'topRight'] as const
+
+export type HeroImageSlot = (typeof HERO_IMAGE_SLOTS)[number]
+
+export interface HeroImage {
+    url: string
+    alt: string
+}
+
+export type HomeHeroImages = Record<HeroImageSlot, HeroImage | null>
+
 export interface HomeContent {
     heroBadge: string
     /** Accepts *highlights*. */
@@ -99,6 +110,7 @@ export interface HomeContent {
     heroPrimaryCta: string
     heroSecondaryCta: string
     heroFeatures: string[]
+    heroImages: HomeHeroImages
     categoriesEyebrow: string
     categoriesTitle: string
     /** Accepts {categorias}. */

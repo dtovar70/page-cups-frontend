@@ -35,6 +35,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         heroPrimaryCta: 'Explorar catálogo',
         heroSecondaryCta: 'Personalizar el mío',
         heroFeatures: ['100% personalizable', 'Envío nacional', 'Hecho a mano'],
+        heroImages: { main: null, bottomLeft: null, topRight: null },
         categoriesEyebrow: 'Qué hacemos',
         categoriesTitle: 'Elige tu *lienzo* favorito',
         categoriesDescription:
